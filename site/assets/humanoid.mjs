@@ -9,7 +9,7 @@ if (artwork) {
     const variant = chooseVariant();
     artwork.dataset.variant = variant;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const smallScreen = matchMedia("(max-width: 540px)");
+    const smallScreen = matchMedia("(max-width: 1199px)");
     const darkMode = matchMedia("(prefers-color-scheme: dark)");
     let elapsed = duration;
     let finished = false;
@@ -41,11 +41,12 @@ if (artwork) {
       context.clearRect(0, 0, width, height);
       context.save();
       const gathered = Math.min(elapsed / 4, 1);
-      const horizontalSpan = 244 - 72 * gathered * gathered * (3 - 2 * gathered);
-      const scale = Math.min((width - 20) / horizontalSpan, (height - 28) / 210, 2.1);
+      const formation = gathered * gathered * (3 - 2 * gathered);
+      const horizontalSpan = 244 - 136 * formation;
+      const scale = Math.min((width - 12) / horizontalSpan, (height - 20) / 210, 2.4);
       context.translate(width * 0.5, height * 0.52);
       context.scale(scale, scale);
-      context.translate(0, 91);
+      context.translate(-10 * formation, 91);
       context.lineCap = "round";
       for (const line of frame.lines) {
         context.beginPath();

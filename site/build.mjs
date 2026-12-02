@@ -135,11 +135,11 @@ const home = `
     </div>
     <div class="portrait-column">
       <img class="portrait" src="./assets/portrait.jpg" width="170" height="202" alt="${escape(content.name)}" fetchpriority="high">
-      <div class="humanoid-art">
-        <img class="humanoid-fallback" src="./assets/humanoid-still.svg" alt="" width="170" height="210">
-        <canvas aria-hidden="true"></canvas>
-        <button class="humanoid-toggle" type="button" aria-label="Pause humanoid animation" hidden></button>
-      </div>
+    </div>
+    <div class="humanoid-art">
+      <img class="humanoid-fallback" src="./assets/humanoid-still.svg" alt="" width="300" height="365">
+      <canvas aria-hidden="true"></canvas>
+      <button class="humanoid-toggle" type="button" aria-label="Pause humanoid animation" hidden></button>
     </div>
   </section>
   <section class="research-section" aria-labelledby="research-title">
@@ -209,7 +209,7 @@ await cp(path.join(root, "assets/img/portrait.jpg"), path.join(output, "assets/p
 const still = makeFrame("quiet", duration).dots.filter((_, i) => i % 2 === 0);
 await writeFile(
   path.join(output, "assets/humanoid-still.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86 -205 172 224"><style>.blue{fill:#3767a5}.ink{fill:#23364b}.copper{fill:#b96d58}@media(prefers-color-scheme:dark){.blue{fill:#9bc7fb}.ink{fill:#d8e6f4}.copper{fill:#e4ab96}}</style>${still
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -205 120 224"><style>.blue{fill:#3767a5}.ink{fill:#23364b}.copper{fill:#b96d58}@media(prefers-color-scheme:dark){.blue{fill:#9bc7fb}.ink{fill:#d8e6f4}.copper{fill:#e4ab96}}</style>${still
     .map(
       (dot) =>
         `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${dot.radius.toFixed(2)}" class="${dot.color}" opacity="${dot.alpha.toFixed(
