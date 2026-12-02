@@ -219,14 +219,21 @@ h3 {
 .humanoid-stop {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
+  right: 0;
+  width: 32px;
+  height: 32px;
   border: 0;
+  border-radius: 50%;
   background: var(--background);
   color: var(--secondary);
-  padding: 3px 6px;
-  font-size: 0.75rem;
+  padding: 8px;
+}
+.humanoid-stop svg {
+  display: block;
+}
+.humanoid-stop:hover {
+  color: var(--ink);
+  background: var(--soft);
 }
 @media (prefers-color-scheme: dark) {
   .humanoid-art {
@@ -563,6 +570,11 @@ summary {
   }
 }
 @media (pointer: coarse) {
+  .humanoid-stop {
+    width: 44px;
+    height: 44px;
+    padding: 14px;
+  }
   .site-nav a,
   .social-links a,
   .paper-resources a,

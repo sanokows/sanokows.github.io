@@ -1,6 +1,6 @@
 // Procedural artwork adapted from the approved Quiet emergence and Woven currents previews.
 const TAU = Math.PI * 2,
-  DURATION = 7;
+  DURATION = 14;
 const fract = (x) => x - Math.floor(x);
 const rand = (i) => fract(Math.sin(i * 127.1 + 83.4) * 43758.5453);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -25,8 +25,10 @@ function knee(a, b) {
   return [a[0] + (dx / d) * along - (dy / d) * h, a[1] + (dy / d) * along + (dx / d) * h, a[2]];
 }
 function pose(progress, kind) {
-  const walk = Math.sin(Math.PI * smooth(progress)) * 0.7,
-    phase = progress * 5.6 + 1.4;
+  const seconds = progress * DURATION;
+  // Keep the gathered figure walking, then ease into its resting pose.
+  const walk = smooth(seconds / 2) * (1 - smooth((seconds - (DURATION - 2)) / 2)) * 0.9,
+    phase = seconds * 2.35 + 1.4;
   const hy = 91 + walk * Math.cos(phase * 2) * 2;
   const p = { pelvis: [0, hy, 0], chest: [4, 144 + hy - 91, 0], neck: [5, 158 + hy - 91, 0], head: [6, 174 + hy - 91, 0] };
   ["L", "R"].forEach((side, i) => {
@@ -156,8 +158,8 @@ export function chooseVariant(random = Math.random) {
   return random() < 0.5 ? "quiet" : "woven";
 }
 export function makeFrame(kind, elapsed) {
-  const progress = clamp(elapsed / DURATION);
-  const p = pose(progress, kind);
+  const progress = clamp(elapsed / 4);
+  const p = pose(clamp(elapsed / DURATION), kind);
   const angle = kind === "woven" ? 0.64 + 0.2 * (1 - smooth(progress)) : 0.57;
   const points = seeds.map((seed) => ({ seed, pt: particle(seed, p, progress, kind, angle) })).sort((a, b) => a.pt.depth - b.pt.depth);
   const dots = points.map(({ seed, pt }) => ({
@@ -165,7 +167,7 @@ export function makeFrame(kind, elapsed) {
     y: pt.y,
     radius: kind === "woven" ? 0.28 + seed.shade * 0.38 : 0.43 + seed.shade * 0.65,
     color: seed.i % (kind === "woven" ? 14 : 23) === 0 ? "copper" : seed.i % 3 ? "blue" : "ink",
-    alpha: 0.84 * (kind === "woven" ? 0.2 + 0.3 * seed.shade : (0.2 + 0.49 * seed.shade) * (0.68 + 0.32 * pt.f)),
+    alpha: 0.98 * (kind === "woven" ? 0.2 + 0.3 * seed.shade : (0.2 + 0.49 * seed.shade) * (0.68 + 0.32 * pt.f)),
   }));
   const lines = [];
   if (kind === "woven") {
@@ -178,7 +180,7 @@ export function makeFrame(kind, elapsed) {
           to: [end.x, end.y],
           control: [(pt.x + end.x) / 2 + (pt.f < 0.99 ? 4 * (1 - pt.f) : Math.cos(seed.angle) * 0.9), (pt.y + end.y) / 2],
           color: seed.i % 7 === 0 ? "copper" : "blue",
-          alpha: 0.84 * 0.32,
+          alpha: 0.98 * 0.32,
           width: 0.48,
         });
       });

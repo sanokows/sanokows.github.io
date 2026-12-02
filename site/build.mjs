@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { makeFrame } from "./assets/humanoid-model.mjs";
+import { duration, makeFrame } from "./assets/humanoid-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "site");
@@ -138,7 +138,7 @@ const home = `
       <div class="humanoid-art">
         <img class="humanoid-fallback" src="./assets/humanoid-still.svg" alt="" width="170" height="210">
         <canvas aria-hidden="true"></canvas>
-        <button class="humanoid-stop" type="button" aria-label="Stop decorative animation" hidden>Stop animation</button>
+        <button class="humanoid-stop" type="button" aria-label="Stop decorative animation" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </section>
@@ -206,10 +206,10 @@ await mkdir(path.join(output, "publications"), { recursive: true });
 await cp(path.join(source, "assets"), path.join(output, "assets"), { recursive: true });
 await cp(path.join(root, "assets/img/portrait.jpg"), path.join(output, "assets/portrait.jpg"));
 // A static illustration also works with JavaScript disabled or unavailable.
-const still = makeFrame("quiet", 7).dots.filter((_, i) => i % 2 === 0);
+const still = makeFrame("quiet", duration).dots.filter((_, i) => i % 2 === 0);
 await writeFile(
   path.join(output, "assets/humanoid-still.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -205 244 244"><style>.blue{fill:#3767a5}.ink{fill:#23364b}.copper{fill:#b96d58}@media(prefers-color-scheme:dark){.blue{fill:#9bc7fb}.ink{fill:#d8e6f4}.copper{fill:#e4ab96}}</style>${still
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-86 -205 172 224"><style>.blue{fill:#3767a5}.ink{fill:#23364b}.copper{fill:#b96d58}@media(prefers-color-scheme:dark){.blue{fill:#9bc7fb}.ink{fill:#d8e6f4}.copper{fill:#e4ab96}}</style>${still
     .map(
       (dot) =>
         `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${dot.radius.toFixed(2)}" class="${dot.color}" opacity="${dot.alpha.toFixed(
