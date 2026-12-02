@@ -14,6 +14,7 @@ if (artwork) {
     let elapsed = duration;
     let finished = false;
     let started = false;
+    let paused = false;
     let visible = false;
     let animation = 0;
     let previous = 0;
@@ -72,12 +73,14 @@ if (artwork) {
       animation = 0;
       elapsed = duration;
       finished = true;
+      paused = false;
       frame = makeFrame(variant, duration);
       render();
       artwork.dataset.motion = "still";
       button.hidden = true;
     }
     function tick(now) {
+      if (paused || finished) return;
       if (!visible || document.hidden || reducedMotion.matches || smallScreen.matches) {
         settle();
         return;
@@ -109,7 +112,27 @@ if (artwork) {
       button.hidden = false;
       animation = requestAnimationFrame(tick);
     }
-    button.addEventListener("click", settle);
+    button.addEventListener("click", () => {
+      if (!started || finished) return;
+      if (paused) {
+        if (!visible || document.hidden || reducedMotion.matches || smallScreen.matches) {
+          settle();
+          return;
+        }
+        paused = false;
+        previous = 0;
+        artwork.dataset.motion = "playing";
+        button.setAttribute("aria-label", "Pause humanoid animation");
+        animation = requestAnimationFrame(tick);
+      } else {
+        paused = true;
+        cancelAnimationFrame(animation);
+        animation = 0;
+        previous = 0;
+        artwork.dataset.motion = "paused";
+        button.setAttribute("aria-label", "Resume humanoid animation");
+      }
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) settle();
     });
