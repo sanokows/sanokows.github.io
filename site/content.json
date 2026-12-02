@@ -1,7 +1,6 @@
 {
   "name": "Sebastian Sanokowski",
   "url": "https://sanokows.github.io",
-  "email": "sebastian.sanokowski@tum.de",
   "affiliation": "ATARI Lab · Technical University of Munich",
   "affiliationUrl": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/",
   "topics": "Generative models · Optimization · Robotics",
@@ -11,10 +10,6 @@
     "My work connects mathematical foundations with applications in combinatorial optimization and robot learning."
   ],
   "socials": [
-    {
-      "label": "Email",
-      "url": "mailto:sebastian.sanokowski@tum.de"
-    },
     {
       "label": "GitHub",
       "url": "https://github.com/sanokows"
@@ -34,14 +29,26 @@
   ],
   "background": [
     {
-      "degree": "PhD in Artificial Intelligence",
-      "institution": "Johannes Kepler University Linz",
-      "detail": "Data-Free Combinatorial Optimization Using Generative Neural Networks. Supervised by Sepp Hochreiter."
+      "title": "Postdoctoral Researcher",
+      "institution": "Technical University of Munich",
+      "period": "Aug 2025–present",
+      "detail": "ATARI Lab, Chair of AI Planning in Dynamic Environments. Working with Prof. Majid Khadiv on diffusion reinforcement learning and robotics."
     },
     {
-      "degree": "MSc and BSc in Physics",
+      "title": "Postdoctoral Researcher",
+      "institution": "Johannes Kepler University Linz",
+      "period": "Apr–Jun 2025",
+      "detail": "Institute for Machine Learning. Working with Prof. Sepp Hochreiter on diffusion samplers."
+    },
+    {
+      "institution": "Johannes Kepler University Linz",
+      "detail": "Data-Free Combinatorial Optimization Using Generative Neural Networks. Supervised by Sepp Hochreiter.",
+      "title": "PhD in Artificial Intelligence"
+    },
+    {
       "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
-      "detail": ""
+      "detail": "",
+      "title": "MSc and BSc in Physics"
     }
   ],
   "selected": ["diplo", "ferpo", "da-mdp", "diffusion-bridge-losses", "sdds", "diffuco"],
@@ -385,5 +392,9 @@
         }
       ]
     }
-  ]
+  ],
+  "contact": {
+    "label": "Connect on LinkedIn",
+    "url": "https://www.linkedin.com/in/sebastian-sanokowski-0664451b7/"
+  }
 }

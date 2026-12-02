@@ -326,7 +326,15 @@ summary {
   max-width: 680px;
 }
 .background dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 20px;
   font-weight: 500;
+}
+.background-period {
+  font-weight: 400;
+  color: var(--secondary);
 }
 .background dd {
   color: var(--secondary);

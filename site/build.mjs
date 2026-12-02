@@ -144,14 +144,15 @@ const home = `
     <dl>${content.background
       .map(
         (item) =>
-          `<div><dt>${escape(item.degree)}</dt><dd>${escape(item.institution)}${item.detail ? `<p>${escape(item.detail)}</p>` : ""}</dd></div>`
+          `<div><dt><span>${escape(item.title)}</span>${
+            item.period ? `<span class="background-period">${escape(item.period)}</span>` : ""
+          }</dt><dd>${escape(item.institution)}${item.detail ? `<p>${escape(item.detail)}</p>` : ""}</dd></div>`
       )
       .join("")}</dl>
   </details>
-  <section class="contact" id="contact" aria-label="Contact"><p>Interested in a student project or collaboration?</p>${link({
-    label: "Get in touch",
-    url: `mailto:${content.email}`,
-  })}</section>
+  <section class="contact" id="contact" aria-label="Contact"><p>Interested in a student project or collaboration?</p>${link(
+    content.contact
+  )}</section>
 `;
 
 const years = [...new Set(content.publications.map((p) => p.year))].sort((a, b) => b - a);
@@ -167,10 +168,7 @@ const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research
           .join("")}</div></section>`
     )
     .join("")}
-  <section class="contact" aria-label="Contact"><p>Interested in discussing this research?</p>${link({
-    label: "Get in touch",
-    url: `mailto:${content.email}`,
-  })}</section>`;
+  <section class="contact" aria-label="Contact"><p>Interested in discussing this research?</p>${link(content.contact)}</section>`;
 
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "publications"), { recursive: true });

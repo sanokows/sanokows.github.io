@@ -6,5 +6,6 @@
 - `site/build.mjs` generates the homepage, publications page, 404 page, robots.txt, and sitemap in `dist/`. `site/assets/site.css` and `site/assets/site.js` control presentation and video playback. The build uses Node.js 22+ and no runtime dependencies.
 - Run `node --run build` and `node --run check` after changes. Preview with `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`. Inspect desktop and mobile layouts and test video playback when changing those features.
 - Keep media local where practical; record origin and attribution in `site/MEDIA.md`. Do not replace real research footage with illustrative footage.
+- Do not display Sebastian's email address or mailto links on the website. Use his LinkedIn profile for contact. The CV is a private content source; do not copy it into the published assets.
 - `.github/workflows/deploy.yml` builds and checks pull requests; only `main` or a manual run on `main` can deploy. GitHub Pages must use **GitHub Actions** as its publishing source. Do not re-enable the old Jekyll deployment workflow.
 - Keep generated files and preview captures out of commits. Preserve the existing repository license and the font license.
