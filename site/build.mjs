@@ -139,6 +139,17 @@ const home = `
     })</a></div>
     <div class="paper-list">${content.selected.map((id) => paper(publications.get(id), "./", true)).join("")}</div>
   </section>
+  <section class="highlights-section" id="highlights" aria-labelledby="highlights-title">
+    <h2 id="highlights-title">Selected highlights</h2>
+    <ul class="milestone-list">${content.highlights
+      .map(
+        (item) =>
+          `<li class="milestone"><span class="milestone-year">${escape(item.years)}</span><div><h3>${escape(item.title)}</h3><p>${escape(
+            item.detail
+          )}</p></div></li>`
+      )
+      .join("")}</ul>
+  </section>
   <details class="background" id="background">
     <summary>Academic background</summary>
     <dl>${content.background
@@ -150,6 +161,17 @@ const home = `
       )
       .join("")}</dl>
   </details>
+  <section class="talks-section" id="talks" aria-labelledby="talks-title">
+    <h2 id="talks-title">Invited talks &amp; tutorials</h2>
+    <ul class="milestone-list">${content.talks
+      .map(
+        (item) =>
+          `<li class="milestone"><span class="milestone-year">${item.year}</span><div><h3>${escape(item.host)}</h3><p>${escape(
+            item.title
+          )}</p><p>${escape(item.detail)}</p></div></li>`
+      )
+      .join("")}</ul>
+  </section>
   <section class="contact" id="contact" aria-label="Contact"><p>Interested in a student project or collaboration?</p>${link(
     content.contact
   )}</section>

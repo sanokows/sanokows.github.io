@@ -3,6 +3,7 @@
 - This repository hosts Sebastian Sanokowski's academic website on GitHub Pages.
 - The active website is the classic academic design in `site/`. Original al-folio files remain in the repository but are not part of the production output.
 - Edit `site/content.json` for biography, links, education, publication metadata, and the ordered homepage selection. Check publication details against the primary links; do not infer acceptance or current positions.
+- List the full paper once when it supersedes a workshop version; retain separate workshop contributions. Record confirmed version relationships in `site/MEDIA.md`.
 - `site/build.mjs` generates the homepage, publications page, 404 page, robots.txt, and sitemap in `dist/`. `site/assets/site.css` and `site/assets/site.js` control presentation and video playback. The build uses Node.js 22+ and no runtime dependencies.
 - Run `node --run build` and `node --run check` after changes. Preview with `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`. Inspect desktop and mobile layouts and test video playback when changing those features.
 - Keep media local where practical; record origin and attribution in `site/MEDIA.md`. Do not replace real research footage with illustrative footage.

@@ -309,6 +309,37 @@ video {
   font-size: 0.8125rem;
   margin-top: 8px;
 }
+.highlights-section,
+.talks-section {
+  margin-block: 35px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 25px;
+}
+.milestone-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 22px;
+}
+.milestone {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 18px;
+}
+.milestone-year,
+.milestone p {
+  color: var(--secondary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.milestone-year {
+  padding-top: 3px;
+}
+.milestone p {
+  margin-top: 5px;
+}
 .background {
   margin-block: 35px;
   scroll-margin-top: 25px;
@@ -411,6 +442,10 @@ summary {
   }
 }
 @media (max-width: 540px) {
+  .milestone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
   .site-shell {
     width: calc(100% - 40px);
   }
