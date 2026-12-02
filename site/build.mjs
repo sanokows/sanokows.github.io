@@ -37,16 +37,23 @@ function media(paper, base) {
   if (!item) return "";
   return `<figure class="research-media">
     <div class="video-frame">
-      <video controls muted playsinline preload="none" width="1280" height="720" poster="${base}${escape(item.poster)}" aria-label="${escape(
-        item.description
-      )}">
+      <video controls${item.muted ? " muted" : ""}${item.loop ? " loop" : ""} playsinline preload="none" width="${item.width || 1280}" height="${
+        item.height || 720
+      }" poster="${base}${escape(item.poster)}" aria-label="${escape(item.description)}">
         <source src="${base}${escape(item.video)}" type="video/mp4">
-        <p>${link({ label: "Watch the demonstration on the project page", url: item.source })}</p>
+        ${
+          item.captions
+            ? `<track kind="captions" src="${base}${escape(item.captions)}" srclang="en" label="${escape(item.captionsLabel || "English")}">`
+            : ""
+        }
+        <p>${link({ label: "Watch the original video", url: item.source })}</p>
       </video>
-      <button class="video-play" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Play demo</button>
+      <button class="video-play" type="button" aria-label="Play video: ${escape(
+        paper.title
+      )}" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Play video</button>
     </div>
-    <figcaption>${escape(item.caption)} · ${link({ label: "ATARI Lab", url: item.source })}</figcaption>
-    <p class="video-fallback" role="status" hidden>Playback is unavailable. ${link({ label: "Watch on the project page", url: item.source })}.</p>
+    <figcaption>${escape(item.caption)}<br>${link({ label: item.sourceLabel || "ATARI Lab", url: item.source })}</figcaption>
+    <p class="video-fallback" role="status" hidden>Playback is unavailable. ${link({ label: "Watch the original video", url: item.source })}.</p>
   </figure>`;
 }
 
@@ -127,7 +134,9 @@ const home = `
     <img class="portrait" src="./assets/portrait.jpg" width="170" height="202" alt="${escape(content.name)}" fetchpriority="high">
   </section>
   <section class="research-section" aria-labelledby="research-title">
-    <div class="section-heading"><h2 id="research-title">Selected research</h2><a href="./publications/">All publications</a></div>
+    <div class="section-heading"><h2 id="research-title">Selected research</h2><a href="./publications/">All publications (${
+      content.publications.length
+    })</a></div>
     <div class="paper-list">${content.selected.map((id) => paper(publications.get(id), "./", true)).join("")}</div>
   </section>
   <details class="background" id="background">
@@ -146,7 +155,7 @@ const home = `
 `;
 
 const years = [...new Set(content.publications.map((p) => p.year))].sort((a, b) => b - a);
-const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research</p><h1>Publications</h1><p>Papers on generative modeling, optimization, sampling, and robot learning.</p><div class="social-links">${link(
+const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research</p><h1>Publications</h1><p>Journal and conference papers, preprints, and workshop papers, from generative modeling and robot learning to statistical physics and biophysics.</p><div class="social-links">${link(
   { label: "ORCID record", url: "https://orcid.org/0000-0001-8065-5805" }
 )}</div></header>
   ${years

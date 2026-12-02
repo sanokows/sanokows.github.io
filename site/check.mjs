@@ -62,7 +62,13 @@ for (const paper of content.publications) {
 }
 await stat(path.join(dist, ".nojekyll"));
 const totalBytes = (await Promise.all(outputFiles.map(async (file) => (await stat(file)).size))).reduce((a, b) => a + b, 0);
-assert.ok(totalBytes < 5_000_000, "Unexpectedly large website output.");
+// Research videos load only on demand; keep the rest of the site lightweight.
+const videoBytes = (await Promise.all(outputFiles.filter((file) => file.endsWith(".mp4")).map(async (file) => (await stat(file)).size))).reduce(
+  (a, b) => a + b,
+  0
+);
+assert.ok(totalBytes - videoBytes < 2_000_000, "Unexpectedly large page and image assets.");
+assert.ok(videoBytes < 30_000_000, "Research videos exceed the 30 MB budget.");
 console.log(
   `Verified ${pages.length} pages, ${content.publications.length} publications, ${checked} local links/assets, and a ${(totalBytes / 1e6).toFixed(
     2

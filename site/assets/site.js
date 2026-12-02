@@ -5,6 +5,11 @@ document.querySelectorAll(".video-frame").forEach((frame) => {
   // Native controls remain usable if JavaScript is unavailable.
   video.controls = false;
   button.hidden = false;
+  video.addEventListener("play", () => {
+    document.querySelectorAll("video").forEach((other) => {
+      if (other !== video) other.pause();
+    });
+  });
   button.addEventListener("click", async () => {
     button.disabled = true;
     video.controls = true;

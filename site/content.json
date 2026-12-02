@@ -11,10 +11,26 @@
     "My work connects mathematical foundations with applications in combinatorial optimization and robot learning."
   ],
   "socials": [
-    { "label": "Email", "url": "mailto:sebastian.sanokowski@tum.de" },
-    { "label": "GitHub", "url": "https://github.com/sanokows" },
-    { "label": "ORCID", "url": "https://orcid.org/0000-0001-8065-5805" },
-    { "label": "TUM profile", "url": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/" }
+    {
+      "label": "Email",
+      "url": "mailto:sebastian.sanokowski@tum.de"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/sanokows"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sebastian-sanokowski-0664451b7/"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0000-0001-8065-5805"
+    },
+    {
+      "label": "TUM profile",
+      "url": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/"
+    }
   ],
   "background": [
     {
@@ -22,9 +38,13 @@
       "institution": "Johannes Kepler University Linz",
       "detail": "Data-Free Combinatorial Optimization Using Generative Neural Networks. Supervised by Sepp Hochreiter."
     },
-    { "degree": "MSc and BSc in Physics", "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg", "detail": "" }
+    {
+      "degree": "MSc and BSc in Physics",
+      "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "detail": ""
+    }
   ],
-  "selected": ["diplo", "diffusion-bridge-losses", "diffuco"],
+  "selected": ["diplo", "ferpo", "da-mdp", "diffusion-bridge-losses", "sdds", "diffuco"],
   "publications": [
     {
       "id": "diplo",
@@ -35,15 +55,32 @@
       "venue": "Preprint",
       "summary": "Learning to plan and execute whole-body robot motions.",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2610.24847" },
-        { "label": "Project", "url": "https://atarilab.github.io/diplo-website/" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2610.24847"
+        },
+        {
+          "label": "Project",
+          "url": "https://atarilab.github.io/diplo-website/"
+        },
+        {
+          "label": "Video on LinkedIn",
+          "url": "https://www.linkedin.com/posts/atarilab_robotics-humanoidrobotics-reinforcementlearning-activity-7518239539962916864-zVof"
+        }
       ],
       "media": {
-        "video": "assets/diplo-carry.mp4",
-        "poster": "assets/diplo-carry.jpg",
-        "description": "A real Unitree G1 humanoid picks up, carries, and places an object using DiPLO.",
-        "caption": "DiPLO · Real robot demonstration",
-        "source": "https://atarilab.github.io/diplo-website/"
+        "video": "assets/diplo-demo.mp4",
+        "poster": "assets/diplo-demo.jpg",
+        "description": "ATARI Lab’s DiPLO research video showing self-distilled diffusion planning for humanoid loco-manipulation.",
+        "caption": "DiPLO · Research video",
+        "source": "https://www.linkedin.com/posts/atarilab_robotics-humanoidrobotics-reinforcementlearning-activity-7518239539962916864-zVof",
+        "sourceLabel": "ATARI Lab · LinkedIn",
+        "width": 1280,
+        "height": 720,
+        "muted": false,
+        "loop": false,
+        "captions": "assets/diplo-demo.vtt",
+        "captionsLabel": "English (auto-generated)"
       }
     },
     {
@@ -52,7 +89,35 @@
       "authors": "Sebastian Sanokowski, Alireza Sarmadi, Majid Khadiv",
       "year": 2026,
       "venue": "Preprint",
-      "links": [{ "label": "Paper", "url": "https://arxiv.org/abs/2610.02198" }]
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2610.02198"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Atarilab/FERPO"
+        },
+        {
+          "label": "Video on LinkedIn",
+          "url": "https://www.linkedin.com/posts/atarilab_reinforcementlearning-maximumentropyrl-activity-7521239442834259970-ocZ4"
+        }
+      ],
+      "media": {
+        "video": "assets/ferpo-demo.mp4",
+        "poster": "assets/ferpo-demo.jpg",
+        "description": "ATARI Lab’s overview of forward entropy-regularized policy optimization.",
+        "caption": "FERPO · Research overview",
+        "source": "https://www.linkedin.com/posts/atarilab_reinforcementlearning-maximumentropyrl-activity-7521239442834259970-ocZ4",
+        "sourceLabel": "ATARI Lab · LinkedIn",
+        "width": 1152,
+        "height": 720,
+        "muted": false,
+        "loop": false,
+        "captions": "assets/ferpo-demo.vtt",
+        "captionsLabel": "English (auto-generated)"
+      },
+      "summary": "Maximum-entropy reinforcement learning using critic values without differentiating through the critic."
     },
     {
       "id": "guided-discovery",
@@ -61,7 +126,10 @@
       "year": 2026,
       "venue": "Preprint",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2606.08743" },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2606.08743"
+        },
         {
           "label": "Video on LinkedIn",
           "url": "https://www.linkedin.com/posts/atari-lab-5675013ab_robotics-robotlearning-diffusionmodels-activity-7474779750301941760-dTuS"
@@ -75,11 +143,56 @@
       "year": 2026,
       "venue": "Preprint",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2606.07193" },
-        { "label": "Code", "url": "https://github.com/Atarilab/ShieldLoco" },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2606.07193"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Atarilab/ShieldLoco"
+        },
         {
           "label": "Video on LinkedIn",
           "url": "https://www.linkedin.com/posts/atarilab_shield-loco-shielding-locomotion-policies-activity-7472356078425460736-Jln7"
+        }
+      ]
+    },
+    {
+      "id": "zero-order-blr",
+      "title": "A Novel Family of Zero-Order Optimization Algorithms derived by the Bayesian Learning Rule",
+      "authors": "Sebastian Sanokowski, Xudong Sun, Majid Khadiv",
+      "year": 2026,
+      "venue": "ICRA · FOR workshop",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/pdf/f160816ba7c919be957473d16e1e391a23eb1df4.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rare-event-discovery",
+      "title": "Efficient Rare-Event Sampling in Diffusion Policies for Motion Discovery",
+      "authors": "Dian Yu, Sebastian Sanokowski, Majid Khadiv",
+      "year": 2026,
+      "venue": "ICRA · Xplore workshop",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=Iy9vjfDvHv"
+        }
+      ]
+    },
+    {
+      "id": "structured-humanoid-policies",
+      "title": "Learning Structured Policies for General Humanoid Loco-Manipulation",
+      "authors": "Shafeef Omar, Sebastian Sanokowski, Cordelia Schmid, Majid Khadiv",
+      "year": 2026,
+      "venue": "ICRA · Beyond Teleoperation workshop",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/pdf/d70e351371b4ea56a04af7131cbf1d8fc2b477f0.pdf"
         }
       ]
     },
@@ -91,9 +204,32 @@
       "venue": "Preprint",
       "note": "Revised September 2026",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2512.02019" },
-        { "label": "Code", "url": "https://github.com/sanokows/Diffusion-Augmented-Markov-Decision-Processes" }
-      ]
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2512.02019"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/sanokows/Diffusion-Augmented-Markov-Decision-Processes"
+        },
+        {
+          "label": "Video on LinkedIn",
+          "url": "https://www.linkedin.com/posts/atarilab_reinforcementlearning-diffusionmodels-activity-7516133583162589184-eg0U"
+        }
+      ],
+      "media": {
+        "video": "assets/da-mdp-demo.mp4",
+        "poster": "assets/da-mdp-demo.jpg",
+        "description": "ATARI Lab’s overview of diffusion-augmented MDPs and multimodal robot policies.",
+        "caption": "DA-MDP · Research overview",
+        "source": "https://www.linkedin.com/posts/atarilab_reinforcementlearning-diffusionmodels-activity-7516133583162589184-eg0U",
+        "sourceLabel": "ATARI Lab · LinkedIn",
+        "width": 1152,
+        "height": 720,
+        "muted": false,
+        "loop": false
+      },
+      "summary": "Training diffusion policies to learn multiple ways of solving the same task."
     },
     {
       "id": "diffusion-bridge-losses",
@@ -103,8 +239,14 @@
       "year": 2025,
       "venue": "NeurIPS",
       "links": [
-        { "label": "Paper", "url": "https://arxiv.org/abs/2506.10982" },
-        { "label": "Code", "url": "https://github.com/sanokows/RethinkingLossesforDiffusionBridgeSamplers" }
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2506.10982"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/sanokows/RethinkingLossesforDiffusionBridgeSamplers"
+        }
       ]
     },
     {
@@ -113,7 +255,12 @@
       "authors": "Arturs Berzins, Andreas Radler, Eric Volkmann, Sebastian Sanokowski, Sepp Hochreiter, Johannes Brandstetter",
       "year": 2025,
       "venue": "ICML",
-      "links": [{ "label": "Paper", "url": "https://proceedings.mlr.press/v267/berzins25a.html" }]
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://proceedings.mlr.press/v267/berzins25a.html"
+        }
+      ]
     },
     {
       "id": "sdds",
@@ -122,8 +269,29 @@
       "year": 2025,
       "venue": "ICLR",
       "links": [
-        { "label": "Paper", "url": "https://openreview.net/forum?id=peNgxpbdxB" },
-        { "label": "Code", "url": "https://github.com/ml-jku/DIffUCO" }
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=peNgxpbdxB"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ml-jku/DIffUCO"
+        }
+      ],
+      "shortAuthors": "Sebastian Sanokowski, Wilhelm Berghammer, et al.",
+      "summary": "Scalable diffusion sampling for discrete optimization and statistical physics."
+    },
+    {
+      "id": "diffusion-bridge-workshop",
+      "title": "Rethinking the Training of Diffusion Bridge Samplers: Losses and Exploration",
+      "authors": "Sebastian Sanokowski, Christoph Bartmann, Lukas Gruber, Sepp Hochreiter, Sebastian Lehner",
+      "year": 2025,
+      "venue": "ICLR · FPI workshop",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=ADHqPSNISb"
+        }
       ]
     },
     {
@@ -133,8 +301,45 @@
       "year": 2024,
       "venue": "ICML",
       "links": [
-        { "label": "Paper", "url": "https://proceedings.mlr.press/v235/sanokowski24a.html" },
-        { "label": "Code", "url": "https://github.com/ml-jku/DIffUCO" }
+        {
+          "label": "Paper",
+          "url": "https://proceedings.mlr.press/v235/sanokowski24a.html"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ml-jku/DIffUCO"
+        },
+        {
+          "label": "Video on X",
+          "url": "https://x.com/SebSanokowski/status/1798335563206177039"
+        }
+      ],
+      "media": {
+        "video": "assets/diffuco-demo.mp4",
+        "poster": "assets/diffuco-demo.jpg",
+        "description": "An animation from Sebastian’s DiffUCO post showing diffusion for combinatorial optimization.",
+        "caption": "DiffUCO · Diffusion for optimization",
+        "source": "https://x.com/SebSanokowski/status/1798335563206177039",
+        "sourceLabel": "Sebastian · X",
+        "width": 960,
+        "height": 540,
+        "muted": true,
+        "loop": true
+      },
+      "summary": "Learning to solve combinatorial optimization problems without example solutions."
+    },
+    {
+      "id": "ginns-workshop",
+      "title": "Geometry-Informed Neural Networks",
+      "authors": "Arturs Berzins, Andreas Radler, Sebastian Sanokowski, Sepp Hochreiter, Johannes Brandstetter",
+      "year": 2024,
+      "venue": "ICML · GRaM workshop",
+      "note": "Workshop version",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://openreview.net/forum?id=ow4L0VlHMQ"
+        }
       ]
     },
     {
@@ -144,8 +349,40 @@
       "year": 2023,
       "venue": "NeurIPS",
       "links": [
-        { "label": "Paper", "url": "https://papers.nips.cc/paper_files/paper/2023/hash/c9c54ac0dd5e942b99b2b51c297544fd-Abstract-Conference.html" },
-        { "label": "Code", "url": "https://github.com/ml-jku/VAG-CO" }
+        {
+          "label": "Paper",
+          "url": "https://papers.nips.cc/paper_files/paper/2023/hash/c9c54ac0dd5e942b99b2b51c297544fd-Abstract-Conference.html"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ml-jku/VAG-CO"
+        }
+      ]
+    },
+    {
+      "id": "ising-ground-states",
+      "title": "One Network to Approximate Them All: Amortized Variational Inference of Ising Ground States",
+      "authors": "Sebastian Sanokowski, Wilhelm Berghammer, Johannes Kofler, Sepp Hochreiter, Sebastian Lehner",
+      "year": 2022,
+      "venue": "NeurIPS · ML4PS workshop",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://ml4physicalsciences.github.io/2022/files/NeurIPS_ML4PS_2022_129.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cryopreservation",
+      "title": "Cryopreservation impairs 3-D migration and cytotoxicity of natural killer cells",
+      "authors": "Christoph Mark, Tina Czerwinski, Susanne Roessner, Astrid Mainka, Franziska Hörsch, Lucas Heublein, Alexander Winterl, Sebastian Sanokowski, Sebastian Richter, Nina Bauer, Thomas E. Angelini, Gerold Schuler, Ben Fabry, Caroline J. Voskens",
+      "year": 2020,
+      "venue": "Nature Communications",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://www.nature.com/articles/s41467-020-19094-0"
+        }
       ]
     }
   ]
