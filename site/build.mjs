@@ -138,7 +138,7 @@ const home = `
       <div class="humanoid-art">
         <img class="humanoid-fallback" src="./assets/humanoid-still.svg" alt="" width="170" height="210">
         <canvas aria-hidden="true"></canvas>
-        <button class="humanoid-stop" type="button" aria-label="Stop decorative animation" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="humanoid-toggle" type="button" aria-label="Pause humanoid animation" hidden></button>
       </div>
     </div>
   </section>
