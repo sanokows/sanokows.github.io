@@ -39,7 +39,9 @@ if (artwork) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.clearRect(0, 0, width, height);
       context.save();
-      const scale = Math.min((width - 20) / 244, (height - 32) / 224, 2.1);
+      const gathered = Math.min(elapsed / 4, 1);
+      const horizontalSpan = 244 - 72 * gathered * gathered * (3 - 2 * gathered);
+      const scale = Math.min((width - 20) / horizontalSpan, (height - 28) / 210, 2.1);
       context.translate(width * 0.5, height * 0.52);
       context.scale(scale, scale);
       context.translate(0, 91);
