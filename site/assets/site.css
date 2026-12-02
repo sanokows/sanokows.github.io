@@ -183,6 +183,58 @@ h3 {
   border-radius: 4px;
   background: var(--soft);
 }
+.portrait-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.humanoid-art {
+  --art-ink: #23364b;
+  --art-blue: #3767a5;
+  --art-copper: #b96d58;
+  position: relative;
+  width: 100%;
+  height: 210px;
+  margin-top: 8px;
+  contain: layout paint;
+}
+.humanoid-art canvas,
+.humanoid-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.humanoid-art canvas {
+  visibility: hidden;
+}
+.humanoid-art.art-ready canvas {
+  visibility: visible;
+}
+.humanoid-art.art-ready .humanoid-fallback {
+  visibility: hidden;
+}
+.humanoid-stop {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border: 0;
+  background: var(--background);
+  color: var(--secondary);
+  padding: 3px 6px;
+  font-size: 0.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  .humanoid-art {
+    --art-ink: #d8e6f4;
+    --art-blue: #9bc7fb;
+    --art-copper: #e4ab96;
+  }
+}
 .social-links {
   display: flex;
   align-items: center;
@@ -469,6 +521,16 @@ summary {
     width: 106px;
     height: 122px;
   }
+  .portrait-column {
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+  }
+  .humanoid-art {
+    width: 136px;
+    height: 150px;
+    margin-top: 0;
+  }
   h1 {
     font-size: 2rem;
     letter-spacing: -1px;
@@ -523,6 +585,9 @@ summary {
   }
 }
 @media print {
+  .humanoid-art {
+    display: none;
+  }
   :root {
     color-scheme: light;
     --background: #fff;
