@@ -5,10 +5,22 @@ on:
     branches:
       - master
       - main
+    paths:
+      - "site/**"
+      - "AGENTS.md"
+      - "package.json"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/prettier.yml"
   push:
     branches:
       - master
       - main
+    paths:
+      - "site/**"
+      - "AGENTS.md"
+      - "package.json"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/prettier.yml"
 
 jobs:
   check:
@@ -20,15 +32,15 @@ jobs:
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v4
       - name: Install Prettier 💾
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm ci --ignore-scripts
       - name: Prettier Check 🔎
         id: prettier
-        run: npx prettier . --check
+        run: npx prettier site AGENTS.md package.json .github/workflows/deploy.yml .github/workflows/prettier.yml --check
       - name: Create diff 📝
         # https://docs.github.com/en/actions/learn-github-actions/expressions#failure
         if: ${{ failure() }}
         run: |
-          npx prettier . --write
+          npx prettier site AGENTS.md package.json .github/workflows/deploy.yml .github/workflows/prettier.yml --write
           git diff -- . ':(exclude)package-lock.json' ':(exclude)package.json' > diff.txt
           npm install -g diff2html-cli
           diff2html -i file -s side -F diff.html -- diff.txt

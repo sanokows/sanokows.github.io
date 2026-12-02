@@ -1,0 +1,201 @@
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const source = path.join(root, "site");
+const output = path.join(root, "dist");
+const content = JSON.parse(await readFile(path.join(source, "content.json"), "utf8"));
+const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const publications = new Map(content.publications.map((paper) => [paper.id, paper]));
+if (publications.size !== content.publications.length) throw new Error("Publication IDs must be unique.");
+for (const id of content.selected) {
+  if (!publications.has(id)) throw new Error(`Unknown selected publication: ${id}`);
+}
+
+function link(item, className = "") {
+  const url = new URL(item.url);
+  if (!["https:", "mailto:"].includes(url.protocol)) throw new Error(`Unsupported link: ${item.url}`);
+  return `<a href="${escape(item.url)}"${url.protocol === "https:" ? ' target="_blank" rel="noopener noreferrer"' : ""}${
+    className ? ` class="${className}"` : ""
+  }>${escape(item.label)}</a>`;
+}
+
+function authors(text) {
+  return escape(text).replaceAll(escape(content.name), `<span class="author-self">${escape(content.name)}</span>`);
+}
+
+function resources(paper) {
+  return `<div class="paper-resources"><span class="venue">${escape(paper.venue)}</span>${paper.links.map((item) => link(item)).join("")}${
+    paper.note ? `<span class="paper-note">${escape(paper.note)}</span>` : ""
+  }</div>`;
+}
+
+function media(paper, base) {
+  const item = paper.media;
+  if (!item) return "";
+  return `<figure class="research-media">
+    <div class="video-frame">
+      <video controls muted playsinline preload="none" width="1280" height="720" poster="${base}${escape(item.poster)}" aria-label="${escape(
+        item.description
+      )}">
+        <source src="${base}${escape(item.video)}" type="video/mp4">
+        <p>${link({ label: "Watch the demonstration on the project page", url: item.source })}</p>
+      </video>
+      <button class="video-play" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Play demo</button>
+    </div>
+    <figcaption>${escape(item.caption)} · ${link({ label: "ATARI Lab", url: item.source })}</figcaption>
+    <p class="video-fallback" role="status" hidden>Playback is unavailable. ${link({ label: "Watch on the project page", url: item.source })}.</p>
+  </figure>`;
+}
+
+function paper(p, base, featured = false) {
+  const classes = featured && p.media ? "paper paper-featured" : "paper paper-row";
+  return `<article class="${classes}" id="${escape(p.id)}">
+    ${featured && p.media ? media(p, base) : `<div class="paper-year">${p.year}</div>`}
+    <div class="paper-body"><h3>${escape(p.title)}</h3>
+      <p class="paper-authors">${authors(featured ? p.shortAuthors || p.authors : p.authors)}${featured && p.media ? ` · ${p.year}` : ""}</p>
+      ${featured && p.summary ? `<p class="paper-summary">${escape(p.summary)}</p>` : ""}
+      ${resources(p)}
+    </div>
+  </article>`;
+}
+
+function page({ title, description, body, route = "", base = "./", home = false, noindex = false }) {
+  const canonical = `${content.url}/${route}`;
+  const structured = home
+    ? `<script type="application/ld+json">${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: content.name,
+        url: content.url,
+        image: `${content.url}/assets/portrait.jpg`,
+        affiliation: { "@type": "Organization", name: "Technical University of Munich", url: content.affiliationUrl },
+        sameAs: content.socials.filter((item) => item.url.startsWith("https:")).map((item) => item.url),
+      }).replaceAll("<", "\\u003c")}</script>`
+    : "";
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="${escape(description)}">
+  ${noindex ? '<meta name="robots" content="noindex">' : ""}
+  <title>${escape(title)}</title>
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${content.url}/assets/portrait.jpg">
+  <meta property="og:image:alt" content="${escape(content.name)}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${base}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}assets/site.css">
+  <script src="${base}assets/site.js" defer></script>
+  ${structured}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="${base}">${escape(content.name)}</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="${home ? "#about" : `${base}#about`}"${home ? ' aria-current="page"' : ""}>About</a>
+        <a href="${base}publications/"${route === "publications/" ? ' aria-current="page"' : ""}>Publications</a>
+        <a href="${home ? "#background" : `${base}#background`}">Background</a>
+      </nav>
+    </header>
+    <main id="main">${body}</main>
+    <footer class="site-footer"><span>${escape(content.name)}</span>${link({ label: "ATARI Lab · TUM", url: content.affiliationUrl })}</footer>
+  </div>
+</body>
+</html>
+`;
+}
+
+const home = `
+  <section class="introduction" id="about" aria-labelledby="name">
+    <div class="intro-copy"><p class="eyebrow">${escape(content.topics)}</p><h1 id="name">${escape(content.name)}</h1>
+      <p class="affiliation">${link({ label: content.affiliation, url: content.affiliationUrl })}</p>
+      ${content.biography.map((paragraph) => `<p class="biography">${escape(paragraph)}</p>`).join("")}
+      <div class="social-links" aria-label="Contact and profiles">${content.socials.map((item) => link(item)).join("")}</div>
+    </div>
+    <img class="portrait" src="./assets/portrait.jpg" width="170" height="202" alt="${escape(content.name)}" fetchpriority="high">
+  </section>
+  <section class="research-section" aria-labelledby="research-title">
+    <div class="section-heading"><h2 id="research-title">Selected research</h2><a href="./publications/">All publications</a></div>
+    <div class="paper-list">${content.selected.map((id) => paper(publications.get(id), "./", true)).join("")}</div>
+  </section>
+  <details class="background" id="background">
+    <summary>Academic background</summary>
+    <dl>${content.background
+      .map(
+        (item) =>
+          `<div><dt>${escape(item.degree)}</dt><dd>${escape(item.institution)}${item.detail ? `<p>${escape(item.detail)}</p>` : ""}</dd></div>`
+      )
+      .join("")}</dl>
+  </details>
+  <section class="contact" id="contact" aria-label="Contact"><p>Interested in a student project or collaboration?</p>${link({
+    label: "Get in touch",
+    url: `mailto:${content.email}`,
+  })}</section>
+`;
+
+const years = [...new Set(content.publications.map((p) => p.year))].sort((a, b) => b - a);
+const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research</p><h1>Publications</h1><p>Papers on generative modeling, optimization, sampling, and robot learning.</p><div class="social-links">${link(
+  { label: "ORCID record", url: "https://orcid.org/0000-0001-8065-5805" }
+)}</div></header>
+  ${years
+    .map(
+      (year) =>
+        `<section class="publication-year" aria-labelledby="year-${year}"><h2 id="year-${year}">${year}</h2><div class="paper-list">${content.publications
+          .filter((p) => p.year === year)
+          .map((p) => paper(p, "../"))
+          .join("")}</div></section>`
+    )
+    .join("")}
+  <section class="contact" aria-label="Contact"><p>Interested in discussing this research?</p>${link({
+    label: "Get in touch",
+    url: `mailto:${content.email}`,
+  })}</section>`;
+
+await rm(output, { recursive: true, force: true });
+await mkdir(path.join(output, "publications"), { recursive: true });
+await cp(path.join(source, "assets"), path.join(output, "assets"), { recursive: true });
+await cp(path.join(root, "assets/img/portrait.jpg"), path.join(output, "assets/portrait.jpg"));
+await writeFile(
+  path.join(output, "index.html"),
+  page({ title: `${content.name} · Generative models, optimization & robotics`, description: content.description, body: home, home: true })
+);
+await writeFile(
+  path.join(output, "publications/index.html"),
+  page({
+    title: `Publications · ${content.name}`,
+    description: `Publications by ${content.name} on diffusion models, optimization, sampling, and reinforcement learning.`,
+    body: publicationsPage,
+    route: "publications/",
+    base: "../",
+  })
+);
+await writeFile(
+  path.join(output, "404.html"),
+  page({
+    title: `Page not found · ${content.name}`,
+    description: "This page could not be found.",
+    route: "404.html",
+    base: "/",
+    noindex: true,
+    body: '<section class="page-intro"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page may have moved. You can return to the homepage or browse the publications.</p><div class="social-links"><a href="/">Homepage</a><a href="/publications/">Publications</a></div></section>',
+  })
+);
+await writeFile(path.join(output, ".nojekyll"), "");
+await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${content.url}/sitemap.xml\n`);
+await writeFile(
+  path.join(output, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${content.url}/</loc></url><url><loc>${content.url}/publications/</loc></url></urlset>\n`
+);
+console.log(`Built homepage, publications (${content.publications.length} papers), and 404 page in dist/.`);

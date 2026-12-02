@@ -1,3 +1,12 @@
+# Sebastian Sanokowski's academic website
+
+The active website is in [`site/`](site/README.md). Run `node --run build` and `node --run check`; the output is `dist/`. See the [website guide](site/README.md) for content editing, local previews, and GitHub Pages deployment.
+
+The al-folio documentation below describes the original template, retained for reference. It is not the active website build.
+
+<details>
+<summary>Original al-folio template documentation</summary>
+
 # al-folio
 
 <div align="center">
@@ -488,3 +497,5 @@ Our most active contributors are welcome to join the maintainers team. If you ar
 The theme is available as open source under the terms of the [MIT License](https://github.com/alshedivat/al-folio/blob/main/LICENSE).
 
 Originally, **al-folio** was based on the [\*folio theme](https://github.com/bogoli/-folio) (published by [Lia Bogoev](https://liabogoev.com) and under the MIT license). Since then, it got a full re-write of the styles and many additional cool features.
+
+</details>

@@ -1,0 +1,152 @@
+{
+  "name": "Sebastian Sanokowski",
+  "url": "https://sanokows.github.io",
+  "email": "sebastian.sanokowski@tum.de",
+  "affiliation": "ATARI Lab · Technical University of Munich",
+  "affiliationUrl": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/",
+  "topics": "Generative models · Optimization · Robotics",
+  "description": "Sebastian Sanokowski researches generative models for optimization, sampling, and robot learning at the ATARI Lab, Technical University of Munich.",
+  "biography": [
+    "I develop generative models for optimization, sampling, and decision-making. I am interested in how diffusion models can learn from objectives and rewards.",
+    "My work connects mathematical foundations with applications in combinatorial optimization and robot learning."
+  ],
+  "socials": [
+    { "label": "Email", "url": "mailto:sebastian.sanokowski@tum.de" },
+    { "label": "GitHub", "url": "https://github.com/sanokows" },
+    { "label": "ORCID", "url": "https://orcid.org/0000-0001-8065-5805" },
+    { "label": "TUM profile", "url": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/" }
+  ],
+  "background": [
+    {
+      "degree": "PhD in Artificial Intelligence",
+      "institution": "Johannes Kepler University Linz",
+      "detail": "Data-Free Combinatorial Optimization Using Generative Neural Networks. Supervised by Sepp Hochreiter."
+    },
+    { "degree": "MSc and BSc in Physics", "institution": "Friedrich-Alexander-Universität Erlangen-Nürnberg", "detail": "" }
+  ],
+  "selected": ["diplo", "diffusion-bridge-losses", "diffuco"],
+  "publications": [
+    {
+      "id": "diplo",
+      "title": "DiPLO: Self-distilled Diffusion Planning for Loco-manipulation",
+      "authors": "Shafeef Omar, Sebastian Sanokowski, Elham Daneshmand, Dian Yu, Daniel Cremers, Cordelia Schmid, Majid Khadiv",
+      "shortAuthors": "Shafeef Omar, Sebastian Sanokowski, et al.",
+      "year": 2026,
+      "venue": "Preprint",
+      "summary": "Learning to plan and execute whole-body robot motions.",
+      "links": [
+        { "label": "Paper", "url": "https://arxiv.org/abs/2610.24847" },
+        { "label": "Project", "url": "https://atarilab.github.io/diplo-website/" }
+      ],
+      "media": {
+        "video": "assets/diplo-carry.mp4",
+        "poster": "assets/diplo-carry.jpg",
+        "description": "A real Unitree G1 humanoid picks up, carries, and places an object using DiPLO.",
+        "caption": "DiPLO · Real robot demonstration",
+        "source": "https://atarilab.github.io/diplo-website/"
+      }
+    },
+    {
+      "id": "ferpo",
+      "title": "FERPO: Forward Entropy-Regularized Policy Optimization",
+      "authors": "Sebastian Sanokowski, Alireza Sarmadi, Majid Khadiv",
+      "year": 2026,
+      "venue": "Preprint",
+      "links": [{ "label": "Paper", "url": "https://arxiv.org/abs/2610.02198" }]
+    },
+    {
+      "id": "guided-discovery",
+      "title": "Guided Discovery of New Behaviors using Diffusion Policies",
+      "authors": "Dian Yu, Sebastian Sanokowski, Majid Khadiv",
+      "year": 2026,
+      "venue": "Preprint",
+      "links": [
+        { "label": "Paper", "url": "https://arxiv.org/abs/2606.08743" },
+        {
+          "label": "Video on LinkedIn",
+          "url": "https://www.linkedin.com/posts/atari-lab-5675013ab_robotics-robotlearning-diffusionmodels-activity-7474779750301941760-dTuS"
+        }
+      ]
+    },
+    {
+      "id": "shield-loco",
+      "title": "Shield-Loco: Shielding Locomotion Policies with Predictive Safety Filtering",
+      "authors": "Aditya Shirwatkar, Sebastian Sanokowski, Shishir Kolathaya, Aaron Johnson, Majid Khadiv",
+      "year": 2026,
+      "venue": "Preprint",
+      "links": [
+        { "label": "Paper", "url": "https://arxiv.org/abs/2606.07193" },
+        { "label": "Code", "url": "https://github.com/Atarilab/ShieldLoco" },
+        {
+          "label": "Video on LinkedIn",
+          "url": "https://www.linkedin.com/posts/atarilab_shield-loco-shielding-locomotion-policies-activity-7472356078425460736-Jln7"
+        }
+      ]
+    },
+    {
+      "id": "da-mdp",
+      "title": "Diffusion-Augmented Markov Decision Processes for Maximum Entropy Reinforcement Learning",
+      "authors": "Sebastian Sanokowski, Kaustubh Patil, Majid Khadiv",
+      "year": 2025,
+      "venue": "Preprint",
+      "note": "Revised September 2026",
+      "links": [
+        { "label": "Paper", "url": "https://arxiv.org/abs/2512.02019" },
+        { "label": "Code", "url": "https://github.com/sanokows/Diffusion-Augmented-Markov-Decision-Processes" }
+      ]
+    },
+    {
+      "id": "diffusion-bridge-losses",
+      "title": "Rethinking Losses for Diffusion Bridge Samplers",
+      "authors": "Sebastian Sanokowski, Lukas Gruber, Christoph Bartmann, Sepp Hochreiter, Sebastian Lehner",
+      "shortAuthors": "Sebastian Sanokowski, Lukas Gruber, Christoph Bartmann, et al.",
+      "year": 2025,
+      "venue": "NeurIPS",
+      "links": [
+        { "label": "Paper", "url": "https://arxiv.org/abs/2506.10982" },
+        { "label": "Code", "url": "https://github.com/sanokows/RethinkingLossesforDiffusionBridgeSamplers" }
+      ]
+    },
+    {
+      "id": "ginns",
+      "title": "Geometry-Informed Neural Networks",
+      "authors": "Arturs Berzins, Andreas Radler, Eric Volkmann, Sebastian Sanokowski, Sepp Hochreiter, Johannes Brandstetter",
+      "year": 2025,
+      "venue": "ICML",
+      "links": [{ "label": "Paper", "url": "https://proceedings.mlr.press/v267/berzins25a.html" }]
+    },
+    {
+      "id": "sdds",
+      "title": "Scalable Discrete Diffusion Samplers: Combinatorial Optimization and Statistical Physics",
+      "authors": "Sebastian Sanokowski, Wilhelm Berghammer, Martin Ennemoser, Haoyu Peter Wang, Sepp Hochreiter, Sebastian Lehner",
+      "year": 2025,
+      "venue": "ICLR",
+      "links": [
+        { "label": "Paper", "url": "https://openreview.net/forum?id=peNgxpbdxB" },
+        { "label": "Code", "url": "https://github.com/ml-jku/DIffUCO" }
+      ]
+    },
+    {
+      "id": "diffuco",
+      "title": "A Diffusion Model Framework for Unsupervised Neural Combinatorial Optimization",
+      "authors": "Sebastian Sanokowski, Sepp Hochreiter, Sebastian Lehner",
+      "year": 2024,
+      "venue": "ICML",
+      "links": [
+        { "label": "Paper", "url": "https://proceedings.mlr.press/v235/sanokowski24a.html" },
+        { "label": "Code", "url": "https://github.com/ml-jku/DIffUCO" }
+      ]
+    },
+    {
+      "id": "vag-co",
+      "title": "Variational Annealing on Graphs for Combinatorial Optimization",
+      "authors": "Sebastian Sanokowski, Wilhelm Berghammer, Sepp Hochreiter, Sebastian Lehner",
+      "year": 2023,
+      "venue": "NeurIPS",
+      "links": [
+        { "label": "Paper", "url": "https://papers.nips.cc/paper_files/paper/2023/hash/c9c54ac0dd5e942b99b2b51c297544fd-Abstract-Conference.html" },
+        { "label": "Code", "url": "https://github.com/ml-jku/VAG-CO" }
+      ]
+    }
+  ]
+}
