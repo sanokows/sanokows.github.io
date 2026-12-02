@@ -1,4 +1,12 @@
 {
+  "private": true,
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node site/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "1.4.0",
     "prettier": "3.1.1"

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:03.399
+Many state-of-the-art actor critic methods used the
+
+00:00:03.399 --> 00:00:07.063
+reparameterization trick, relying on critic gradients with
+
+00:00:07.063 --> 00:00:10.541
+respect to actions. But even accurate critic values can
+
+00:00:10.541 --> 00:00:15.460
+have gradients pointing in the wrong direction.
+
+00:00:16.250 --> 00:00:19.389
+Can we achieve state-of-the-art RL performance without
+
+00:00:19.389 --> 00:00:22.250
+critic gradients?
+
+00:00:22.250 --> 00:00:26.179
+Meet Firpo. Forward entropy Regularized policy optimization.
+
+00:00:26.179 --> 00:00:29.519
+Our policy update uses critic values without back
+
+00:00:29.519 --> 00:00:32.280
+propagating through the critic.
+
+00:00:32.280 --> 00:00:36.268
+We start from the original regularized objective, seek high
+
+00:00:36.268 --> 00:00:40.970
+returns, reserve entropy, and stay near the rollout policy.
+
+00:00:40.970 --> 00:00:45.020
+Solving this objective over all action distributions gives
+
+00:00:45.020 --> 00:00:49.070
+the optimal target distribution. The original objective is
+
+00:00:49.070 --> 00:00:52.920
+a reverse calfit to this target distribution.
+
+00:00:52.920 --> 00:00:57.081
+Verbo keeps that derived target distribution, but switches
+
+00:00:57.081 --> 00:01:00.537
+from reverse KL to forward KL. This turns policy
+
+00:01:00.537 --> 00:01:04.230
+improvement into a maximum likelihood fit.
+
+00:01:04.230 --> 00:01:07.421
+Important sampling gives weighted likelihood. Hold the
+
+00:01:07.421 --> 00:01:10.671
+weights fixed and differentiate only the policy without
+
+00:01:10.671 --> 00:01:13.520
+back propagating through the critic.
+
+00:01:13.520 --> 00:01:17.351
+The KL Trust region keeps the target distribution close to
+
+00:01:17.351 --> 00:01:21.052
+the rollout policy. This flattens importance weights, so
+
+00:01:21.052 --> 00:01:24.550
+more candidate actions contribute.
+
+00:01:24.550 --> 00:01:27.800
+Effective sample size measures weight concentration. We
+
+00:01:27.800 --> 00:01:31.250
+adjust the weights so more samples contribute.
+
+00:01:31.250 --> 00:01:34.894
+This toy example illustrates an advantage of the forward
+
+00:01:34.894 --> 00:01:38.539
+KKL objective. Each arrow starts from a different policy
+
+00:01:38.539 --> 00:01:42.184
+mean. In the highlighted region, repo points towards the
+
+00:01:42.184 --> 00:01:45.893
+worst local minimum. From those same starts, Firpo points
+
+00:01:45.893 --> 00:01:49.620
+towards the global minimum.
+
+00:01:51.240 --> 00:01:54.610
+Our ablation shows that the method improves with more
+
+00:01:54.610 --> 00:01:58.354
+action samples. Removing entropy lowers performance. Ferbos
+
+00:01:58.354 --> 00:02:02.099
+maximum entropy formulation is therefore crucial for strong
+
+00:02:02.099 --> 00:02:05.160
+performance here.
+
+00:02:05.230 --> 00:02:09.945
+Reusing critic values cuts training time by 18.6% here with
+
+00:02:09.945 --> 00:02:13.250
+a small return reduction.
+
+00:02:13.250 --> 00:02:16.998
+On sparse reward tasks, the Q function can struggle to
+
+00:02:16.998 --> 00:02:20.678
+learn the reward. Extra environment steps provide the
+
+00:02:20.678 --> 00:02:24.495
+reward directly. A state value function predicts future
+
+00:02:24.495 --> 00:02:28.516
+returns. Massively parallel online RL makes this feasible.
+
+00:02:28.516 --> 00:02:32.128
+Simulate candidate actions together on the GPU. This
+
+00:02:32.128 --> 00:02:36.013
+improves learning here with cash scores 17 times as many
+
+00:02:36.013 --> 00:02:41.080
+transitions. Add only 8.4% to iteration time.
+
+00:02:43.270 --> 00:02:47.218
+Across 34 control tasks, Furbo is competitive. It learns
+
+00:02:47.218 --> 00:02:51.167
+faster early on deep mind control and Manny skill, while
+
+00:02:51.167 --> 00:02:55.500
+Repo performs better overall on the humanoid tasks.
+
+00:02:55.500 --> 00:02:58.497
+Firpo policy improvement through values and weighted
+
+00:02:58.497 --> 00:03:00.950
+fitting.
