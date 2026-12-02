@@ -156,6 +156,7 @@ h3 {
   color: var(--accent);
 }
 .introduction {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px;
   gap: 36px;
@@ -192,11 +193,24 @@ h3 {
   --art-ink: #23364b;
   --art-blue: #3767a5;
   --art-copper: #b96d58;
-  position: relative;
-  width: 100%;
-  height: 210px;
-  margin-top: 8px;
+  display: none;
+  position: absolute;
+  top: 48px;
+  height: 365px;
+  opacity: 0.8;
   contain: layout paint;
+}
+@media (min-width: 1200px) {
+  .introduction {
+    min-height: 468px;
+  }
+  .humanoid-art {
+    --side-margin: calc((100vw - 940px) / 2);
+    --art-width: min(300px, calc(var(--side-margin) - 24px));
+    display: block;
+    width: var(--art-width);
+    right: calc(100% + (var(--side-margin) - var(--art-width)) / 2);
+  }
 }
 .humanoid-art canvas,
 .humanoid-fallback {
@@ -525,11 +539,6 @@ summary {
     flex-direction: row;
     gap: 16px;
     width: 100%;
-  }
-  .humanoid-art {
-    width: 136px;
-    height: 150px;
-    margin-top: 0;
   }
   h1 {
     font-size: 2rem;
