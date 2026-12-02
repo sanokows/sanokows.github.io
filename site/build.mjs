@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { makeFrame } from "./assets/humanoid-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "site");
@@ -103,6 +104,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
   <link rel="preload" href="${base}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}assets/site.css">
   <script src="${base}assets/site.js" defer></script>
+  ${home ? `<script type="module" src="${base}assets/humanoid.mjs"></script>` : ""}
   ${structured}
 </head>
 <body>
@@ -131,7 +133,14 @@ const home = `
       ${content.biography.map((paragraph) => `<p class="biography">${escape(paragraph)}</p>`).join("")}
       <div class="social-links" aria-label="Contact and profiles">${content.socials.map((item) => link(item)).join("")}</div>
     </div>
-    <img class="portrait" src="./assets/portrait.jpg" width="170" height="202" alt="${escape(content.name)}" fetchpriority="high">
+    <div class="portrait-column">
+      <img class="portrait" src="./assets/portrait.jpg" width="170" height="202" alt="${escape(content.name)}" fetchpriority="high">
+      <div class="humanoid-art">
+        <img class="humanoid-fallback" src="./assets/humanoid-still.svg" alt="" width="170" height="210">
+        <canvas aria-hidden="true"></canvas>
+        <button class="humanoid-stop" type="button" aria-label="Stop decorative animation" hidden>Stop animation</button>
+      </div>
+    </div>
   </section>
   <section class="research-section" aria-labelledby="research-title">
     <div class="section-heading"><h2 id="research-title">Selected research</h2><a href="./publications/">All publications (${
@@ -196,6 +205,19 @@ await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "publications"), { recursive: true });
 await cp(path.join(source, "assets"), path.join(output, "assets"), { recursive: true });
 await cp(path.join(root, "assets/img/portrait.jpg"), path.join(output, "assets/portrait.jpg"));
+// A static illustration also works with JavaScript disabled or unavailable.
+const still = makeFrame("quiet", 7).dots.filter((_, i) => i % 2 === 0);
+await writeFile(
+  path.join(output, "assets/humanoid-still.svg"),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -205 244 244"><style>.blue{fill:#3767a5}.ink{fill:#23364b}.copper{fill:#b96d58}@media(prefers-color-scheme:dark){.blue{fill:#9bc7fb}.ink{fill:#d8e6f4}.copper{fill:#e4ab96}}</style>${still
+    .map(
+      (dot) =>
+        `<circle cx="${dot.x.toFixed(2)}" cy="${dot.y.toFixed(2)}" r="${dot.radius.toFixed(2)}" class="${dot.color}" opacity="${dot.alpha.toFixed(
+          2
+        )}"/>`
+    )
+    .join("")}</svg>`
+);
 await writeFile(
   path.join(output, "index.html"),
   page({ title: `${content.name} · Generative models, optimization & robotics`, description: content.description, body: home, home: true })
