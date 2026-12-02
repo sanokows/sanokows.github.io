@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "site");
 const output = path.join(root, "dist");
 const content = JSON.parse(await readFile(path.join(source, "content.json"), "utf8"));
+const displayName = [content.name, content.honorificSuffix].filter(Boolean).join(", ");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const publications = new Map(content.publications.map((paper) => [paper.id, paper]));
@@ -77,6 +78,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
         "@context": "https://schema.org",
         "@type": "Person",
         name: content.name,
+        honorificSuffix: content.honorificSuffix,
         url: content.url,
         image: `${content.url}/assets/portrait.jpg`,
         affiliation: { "@type": "Organization", name: "Technical University of Munich", url: content.affiliationUrl },
@@ -111,7 +113,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="wordmark" href="${base}">${escape(content.name)}</a>
+      <a class="wordmark" href="${base}">${escape(displayName)}</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="${home ? "#about" : `${base}#about`}"${home ? ' aria-current="page"' : ""}>About</a>
         <a href="${base}publications/"${route === "publications/" ? ' aria-current="page"' : ""}>Publications</a>
@@ -119,7 +121,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
       </nav>
     </header>
     <main id="main">${body}</main>
-    <footer class="site-footer"><span>${escape(content.name)}</span>${link({ label: "ATARI Lab · TUM", url: content.affiliationUrl })}</footer>
+    <footer class="site-footer"><span>${escape(displayName)}</span>${link({ label: "ATARI Lab · TUM", url: content.affiliationUrl })}</footer>
   </div>
 </body>
 </html>
@@ -128,7 +130,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
 
 const home = `
   <section class="introduction" id="about" aria-labelledby="name">
-    <div class="intro-copy"><p class="eyebrow">${escape(content.topics)}</p><h1 id="name">${escape(content.name)}</h1>
+    <div class="intro-copy"><p class="eyebrow">${escape(content.topics)}</p><h1 id="name">${escape(displayName)}</h1>
       <p class="affiliation">${link({ label: content.affiliation, url: content.affiliationUrl })}</p>
       ${content.biography.map((paragraph) => `<p class="biography">${escape(paragraph)}</p>`).join("")}
       <div class="social-links" aria-label="Contact and profiles">${content.socials.map((item) => link(item)).join("")}</div>
@@ -220,12 +222,12 @@ await writeFile(
 );
 await writeFile(
   path.join(output, "index.html"),
-  page({ title: `${content.name} · Generative models, optimization & robotics`, description: content.description, body: home, home: true })
+  page({ title: `${displayName} · Generative models, optimization & robotics`, description: content.description, body: home, home: true })
 );
 await writeFile(
   path.join(output, "publications/index.html"),
   page({
-    title: `Publications · ${content.name}`,
+    title: `Publications · ${displayName}`,
     description: `Publications by ${content.name} on diffusion models, optimization, sampling, and reinforcement learning.`,
     body: publicationsPage,
     route: "publications/",
@@ -235,7 +237,7 @@ await writeFile(
 await writeFile(
   path.join(output, "404.html"),
   page({
-    title: `Page not found · ${content.name}`,
+    title: `Page not found · ${displayName}`,
     description: "This page could not be found.",
     route: "404.html",
     base: "/",
