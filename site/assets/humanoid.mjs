@@ -1,4 +1,4 @@
-import { chooseVariant, duration, makeFrame } from "./humanoid-model.mjs";
+import { chooseSequence, duration, makeSequenceFrame } from "./humanoid-model.mjs";
 
 const artwork = document.querySelector(".humanoid-art");
 if (artwork) {
@@ -6,8 +6,7 @@ if (artwork) {
   const context = canvas.getContext("2d");
   const button = artwork.querySelector("button");
   if (context) {
-    const variant = chooseVariant();
-    artwork.dataset.variant = variant;
+    const sequence = chooseSequence();
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const smallScreen = matchMedia("(max-width: 1199px)");
     const darkMode = matchMedia("(prefers-color-scheme: dark)");
@@ -19,7 +18,7 @@ if (artwork) {
     let animation = 0;
     let previous = 0;
     let lastPaint = 0;
-    let frame = makeFrame(variant, duration);
+    let frame = makeSequenceFrame(sequence, duration);
 
     function render() {
       const { width, height } = artwork.getBoundingClientRect();
@@ -40,13 +39,13 @@ if (artwork) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.clearRect(0, 0, width, height);
       context.save();
-      const gathered = Math.min(elapsed / 4, 1);
-      const formation = gathered * gathered * (3 - 2 * gathered);
-      const horizontalSpan = 244 - 136 * formation;
-      const scale = Math.min((width - 12) / horizontalSpan, (height - 20) / 210, 2.4);
+      artwork.dataset.variant = frame.style;
+      artwork.dataset.action = frame.action;
+      artwork.dataset.phase = frame.phase;
+      const scale = Math.min((width - 12) / frame.camera.horizontalSpan, (height - 20) / frame.camera.verticalSpan, 2.4);
       context.translate(width * 0.5, height * 0.52);
       context.scale(scale, scale);
-      context.translate(-10 * formation, 91);
+      context.translate(-frame.camera.x, frame.camera.y);
       context.lineCap = "round";
       for (const line of frame.lines) {
         context.beginPath();
@@ -75,7 +74,7 @@ if (artwork) {
       elapsed = duration;
       finished = true;
       paused = false;
-      frame = makeFrame(variant, duration);
+      frame = makeSequenceFrame(sequence, duration);
       render();
       artwork.dataset.motion = "still";
       button.hidden = true;
@@ -93,7 +92,7 @@ if (artwork) {
         return;
       }
       if (now - lastPaint >= 1000 / 30) {
-        frame = makeFrame(variant, elapsed);
+        frame = makeSequenceFrame(sequence, elapsed);
         render();
         lastPaint = now;
       }

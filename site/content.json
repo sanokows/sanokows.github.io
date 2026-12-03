@@ -354,9 +354,21 @@
     },
     {
       "year": 2025,
+      "host": "Technical University of Munich",
+      "title": "Diffusion Samplers in Combinatorial Optimization and Sampling",
+      "detail": "Invited talk in Prof. Stefanie Jegelka’s group · 28 August 2025"
+    },
+    {
+      "year": 2025,
       "host": "Apple Machine Learning Research",
       "title": "Diffusion Models for Sampling from Unnormalized Probability Distributions",
       "detail": "Invited talk in Prof. Marco Cuturi’s group"
+    },
+    {
+      "year": 2023,
+      "host": "University of Vienna · Mini-Symposium",
+      "title": "Variational Annealing on Graphs for Combinatorial Optimization",
+      "detail": "Invited talk · 3–4 July 2023"
     }
   ]
 }
