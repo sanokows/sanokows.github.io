@@ -101,6 +101,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="${escape(description)}">
+  ${home ? '<meta name="google-site-verification" content="s3uuFgDoKrWgk52box3nS514Qa9ivKWRRkquvODCmw4">' : ""}
   ${noindex ? '<meta name="robots" content="noindex">' : ""}
   <title>${escape(title)}</title>
   <link rel="canonical" href="${canonical}">
