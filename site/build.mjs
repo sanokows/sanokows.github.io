@@ -7,6 +7,15 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "site");
 const output = path.join(root, "dist");
 const content = JSON.parse(await readFile(path.join(source, "content.json"), "utf8"));
+const { cloudflareToken } = JSON.parse(await readFile(path.join(source, "analytics.json"), "utf8"));
+if (typeof cloudflareToken !== "string" || (cloudflareToken && !/^[a-f0-9]{32}$/i.test(cloudflareToken))) {
+  throw new Error("analytics.json must contain an empty or valid Cloudflare Web Analytics site token.");
+}
+const analytics = cloudflareToken
+  ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({
+      token: cloudflareToken,
+    })}'></script>`
+  : "";
 const displayName = [content.name, content.honorificSuffix].filter(Boolean).join(", ");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -123,6 +132,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
     <main id="main">${body}</main>
     <footer class="site-footer"><span>${escape(displayName)}</span>${link({ label: "ATARI Lab · TUM", url: content.affiliationUrl })}</footer>
   </div>
+  ${analytics}
 </body>
 </html>
 `;

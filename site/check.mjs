@@ -15,8 +15,16 @@ const pages = outputFiles.filter((file) => file.endsWith(".html"));
 assert.equal(pages.length, 3, "Only homepage, publications, and 404 should be published.");
 let checked = 0;
 const origin = "https://sanokows.github.io";
+const { cloudflareToken } = JSON.parse(await readFile(new URL("analytics.json", import.meta.url), "utf8"));
 for (const file of pages) {
   const html = await readFile(file, "utf8");
+  const beacons = [...html.matchAll(/<script\b[^>]*data-cf-beacon='([^']+)'[^>]*><\/script>/g)];
+  assert.equal(beacons.length, cloudflareToken ? 1 : 0, "Each page needs exactly one configured analytics beacon, or none when disabled.");
+  if (cloudflareToken) {
+    assert.deepEqual(JSON.parse(beacons[0][1]), { token: cloudflareToken });
+    assert.ok(beacons[0][0].includes('src="https://static.cloudflareinsights.com/beacon.min.js"'));
+    assert.ok(beacons[0][0].includes('type="module"'));
+  }
   const route = `/${path.relative(dist, file).split(path.sep).join("/")}`;
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route} needs one h1.`);
   assert.match(html, /<html lang="en">/);
