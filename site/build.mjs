@@ -19,6 +19,7 @@ const analytics = cloudflareToken
 const displayName = [content.name, content.honorificSuffix].filter(Boolean).join(", ");
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+if (content.logo !== "pixel-galaxy") throw new Error("Unknown Galaxy S logo.");
 const publications = new Map(content.publications.map((paper) => [paper.id, paper]));
 if (publications.size !== content.publications.length) throw new Error("Publication IDs must be unique.");
 for (const id of content.selected) {
@@ -112,7 +113,8 @@ function page({ title, description, body, route = "", base = "./", home = false,
   <meta property="og:image" content="${content.url}/assets/portrait.jpg">
   <meta property="og:image:alt" content="${escape(content.name)}">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${base}assets/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png" sizes="256x256">
   <link rel="preload" href="${base}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}assets/site.css">
   <script src="${base}assets/site.js" defer></script>
@@ -123,7 +125,7 @@ function page({ title, description, body, route = "", base = "./", home = false,
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="wordmark" href="${base}">${escape(displayName)}</a>
+      <a class="wordmark" href="${base}"><img src="${base}assets/favicon.png" width="38" height="38" alt="">${escape(displayName)}</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="${home ? "#about" : `${base}#about`}"${home ? ' aria-current="page"' : ""}>About</a>
         <a href="${base}publications/"${route === "publications/" ? ' aria-current="page"' : ""}>Publications</a>
@@ -217,6 +219,8 @@ const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "publications"), { recursive: true });
 await cp(path.join(source, "assets"), path.join(output, "assets"), { recursive: true });
+await cp(path.join(source, "logos", `${content.logo}-96.png`), path.join(output, "assets/favicon.png"));
+await cp(path.join(source, "logos", `${content.logo}-256.png`), path.join(output, "assets/apple-touch-icon.png"));
 await cp(path.join(root, "assets/img/portrait.jpg"), path.join(output, "assets/portrait.jpg"));
 // A static illustration also works with JavaScript disabled or unavailable.
 const still = makeFrame("quiet", duration).dots.filter((_, i) => i % 2 === 0);

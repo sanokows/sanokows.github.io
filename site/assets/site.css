@@ -98,6 +98,9 @@ video:focus-visible {
   gap: 20px;
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -507,14 +510,7 @@ summary {
     gap: 18px;
   }
 }
-@media (max-width: 540px) {
-  .milestone {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-  .site-shell {
-    width: calc(100% - 40px);
-  }
+@media (max-width: 660px) {
   .site-header {
     flex-direction: column;
     align-items: flex-start;
@@ -524,6 +520,15 @@ summary {
   }
   .site-nav {
     gap: 24px;
+  }
+}
+@media (max-width: 540px) {
+  .milestone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .site-shell {
+    width: calc(100% - 40px);
   }
   .introduction {
     display: flex;

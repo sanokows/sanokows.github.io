@@ -15,6 +15,13 @@ const pages = outputFiles.filter((file) => file.endsWith(".html"));
 assert.equal(pages.length, 3, "Only homepage, publications, and 404 should be published.");
 let checked = 0;
 const origin = "https://sanokows.github.io";
+const content = JSON.parse(await readFile(new URL("content.json", import.meta.url), "utf8"));
+for (const [file, size] of [["favicon.png", 96], ["apple-touch-icon.png", 256]]) {
+  const png = await readFile(path.join(dist, "assets", file));
+  assert.deepEqual(png, await readFile(new URL(`logos/${content.logo}-${size}.png`, import.meta.url)), `Wrong logo in ${file}`);
+  assert.equal(png.readUInt32BE(16), size);
+  assert.equal(png.readUInt32BE(20), size);
+}
 const { cloudflareToken } = JSON.parse(await readFile(new URL("analytics.json", import.meta.url), "utf8"));
 for (const file of pages) {
   const html = await readFile(file, "utf8");
@@ -28,6 +35,8 @@ for (const file of pages) {
   const route = `/${path.relative(dist, file).split(path.sep).join("/")}`;
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route} needs one h1.`);
   assert.match(html, /<html lang="en">/);
+  assert.match(html, /<link rel="icon" href="[^"]*assets\/favicon\.png" type="image\/png" sizes="96x96">/);
+  assert.match(html, /<a class="wordmark" [^>]+><img src="[^"]*assets\/favicon\.png"/);
   assert.match(html, /<meta name="description" content="[^"]+">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/sanokows.github.io\//);
   assert.doesNotMatch(html, /Write your biography|you@example\.com|Albert Einstein|al-folio/);
@@ -59,7 +68,6 @@ for (const [, resource] of css.matchAll(/url\("([^"]+)"\)/g)) {
   await stat(path.resolve(dist, "assets", resource));
   checked++;
 }
-const content = JSON.parse(await readFile(new URL("content.json", import.meta.url), "utf8"));
 const bibliography = await readFile(path.join(dist, "publications/index.html"), "utf8");
 for (const paper of content.publications) {
   assert.match(paper.id, /^[a-z0-9-]+$/);

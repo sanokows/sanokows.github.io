@@ -1,5 +1,7 @@
 # Website media and factual sources
 
+Pixel galaxy is an original Galaxy S design for this website. The header and favicon use the 96-pixel PNG. The 256-pixel version supplies the touch icon. The 512-pixel version is retained in `site/logos/`.
+
 - Portrait: existing `assets/img/portrait.jpg` in this repository; copied during the build.
 - DiPLO video, poster, and optional auto-generated English captions: the complete video in [ATARI Lab's LinkedIn post](https://www.linkedin.com/posts/atarilab_robotics-humanoidrobotics-reinforcementlearning-activity-7518239539962916864-zVof), media asset `D4D05AQFUYO9d2tR_Uw`. The 720p MP4, poster, and WebVTT were obtained from the public post's player metadata. This replaces the earlier short carry clip from the project page, at Sebastian's request.
 - FERPO video, poster, and optional auto-generated English captions: [ATARI Lab's LinkedIn post](https://www.linkedin.com/posts/atarilab_reinforcementlearning-maximumentropyrl-activity-7521239442834259970-ocZ4), media asset `D4D05AQHZVTO6E5B-vw`; original 720p MP4, poster, and WebVTT from the public post's player metadata.
