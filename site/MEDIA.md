@@ -6,7 +6,7 @@ The five abstracts follow the authors’ papers for [DA-MDP](https://arxiv.org/a
 
 The SDDS preview is a rendering of the authors’ [ICLR 2025 poster](https://iclr.cc/media/iclr-2025/Slides/28285_IP1UnVK.pdf). Clicking it opens the original PDF.
 
-The [IEEE RAS Summer School](https://github.com/sanokows/SummerSchool) page links to Sebastian’s [slides](https://raw.githubusercontent.com/sanokows/SummerSchool/main/Slides/main.pdf) and the two public student notebooks. Its abstract summarizes the lecture and exercises. The 52-second silent video and cover use Sebastian’s original 1080p export from `Slides/linkedin_journey_maxent` for [his summer school post](https://www.linkedin.com/posts/sebastian-sanokowski-0664451b7_reinforcementlearning-diffusionmodels-activity-7505563423771103232-xILt).
+The [IEEE RAS Summer School](https://github.com/sanokows/SummerSchool) page links to Sebastian’s [slides](https://raw.githubusercontent.com/sanokows/SummerSchool/main/Slides/main.pdf) and the two public student notebooks.
 
 Golden core and Pixel galaxy are original Galaxy S designs for this site. Their three PNG sizes are preserved in `site/logos/` along with the former SVG monogram.
 

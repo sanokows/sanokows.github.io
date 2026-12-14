@@ -110,7 +110,12 @@ function checkResourcePage(html, abstract, links, media) {
   }
 }
 const tutorial = await readFile(path.join(dist, tutorialRoute, "index.html"), "utf8");
-checkResourcePage(tutorial, course.abstract, course.links, course.media);
+assert.doesNotMatch(tutorial, /<video\b|class="abstract"|summer-school\.(mp4|jpg)/);
+const description = tutorial.indexOf(`<p class="tutorial-description">${course.description}</p>`);
+const resources = tutorial.indexOf('<div class="resource-links">');
+assert.ok(description > 0 && description < resources, "Tutorial description must precede the resources");
+assert.ok(course.links[0].download, "Slides should be the first resource");
+for (const item of course.links) assert.ok(tutorial.includes(`href="${item.url}"`), `Missing ${item.label}`);
 assert.match(tutorial, /href="https:\/\/raw\.githubusercontent\.com\/sanokows\/SummerSchool\/main\/Slides\/main\.pdf" download/);
 assert.ok(tutorial.includes("gaussian_policy_student.ipynb") && tutorial.includes("diffusion_sampler_student.ipynb"));
 for (const paper of projects) {

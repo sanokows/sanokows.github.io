@@ -529,6 +529,11 @@ summary {
   font-size: 1rem;
   line-height: 1.55;
 }
+.tutorial-description {
+  margin-top: 24px;
+  line-height: 1.75;
+  font-size: clamp(1rem, 2vw, 1.0625rem);
+}
 .resource-links {
   display: flex;
   flex-wrap: wrap;

@@ -417,11 +417,8 @@
       "tutorial": {
         "slug": "diffusion-rl",
         "date": "11 September 2026",
-        "description": "Download the IEEE RAS Summer School slides and exercise notebooks on variational inference, diffusion samplers and reinforcement learning.",
+        "description": "How can a robot learn several ways to solve the same task? This tutorial connects variational inference with diffusion-based reinforcement learning. In two exercises, you fit a Gaussian policy and train a diffusion sampler on the same reward landscape.",
         "location": "Chiemsee, Germany",
-        "abstract": [
-          "How can a robot learn several ways to solve the same task? This tutorial connects variational inference and diffusion sampling with maximum entropy reinforcement learning. In two hands-on exercises, participants fit a Gaussian policy and train a diffusion sampler on the same reward landscape. The StackCube and PushT experiments show how a diffusion policy can learn different stacking orders and rotation directions from the same initial state."
-        ],
         "links": [
           {
             "label": "Download slides (PDF, 63 MB)",
@@ -440,18 +437,7 @@
             "label": "Notebook 2",
             "url": "https://github.com/sanokows/SummerSchool/blob/main/L2-DiffusionSamplers/diffusion_sampler_student.ipynb"
           }
-        ],
-        "media": {
-          "video": "assets/summer-school.mp4",
-          "poster": "assets/summer-school.jpg",
-          "description": "Silent highlights from the summer school, including diffusion sampling, StackCube and PushT.",
-          "caption": "Tutorial highlights · 52 seconds",
-          "source": "https://www.linkedin.com/posts/sebastian-sanokowski-0664451b7_reinforcementlearning-diffusionmodels-activity-7505563423771103232-xILt",
-          "sourceLabel": "Sebastian · LinkedIn",
-          "width": 1920,
-          "height": 1080,
-          "muted": true
-        }
+        ]
       }
     },
     {

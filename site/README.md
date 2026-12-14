@@ -4,7 +4,7 @@ This is the active source for the classic academic layout. The homepage contains
 
 DA-MDP leads the homepage selection. Project links on the homepage and publication list open dedicated pages at `/research/<id>/`. Each publication with a `project` entry in `content.json` gets a page and a sitemap entry. Put the paper’s original abstract in `project.abstract` as a list of paragraphs. The page reuses the publication title, authors, venue, year, links and video. A project with a conference poster can supply a `project.poster` preview and a `Poster` link to the PDF.
 
-The IEEE RAS Summer School entry in `talks` supplies the title and tutorial materials for `/tutorials/diffusion-rl/`. The slides download directly from the public course repository. Each resource page presents the abstract, media and links. Commit `4e8a1e3` preserves the previous long articles and their assets.
+The IEEE RAS Summer School entry in `talks` supplies the title and tutorial materials for `/tutorials/diffusion-rl/`. The slides download directly from the public course repository. The tutorial shows a brief description followed by the slides, repository and two exercise notebooks. The five research pages retain their abstracts, media and links. Commit `4e8a1e3` preserves the previous long articles and their assets.
 
 The `logo` setting in `content.json` accepts `golden-core` or `pixel-galaxy`. Both designs are in `logos/` at 96, 256 and 512 pixels. The homepage uses the selected logo as an accessible link with the author’s name in the introduction. Interior pages keep the name beside the logo. The build reuses the 96-pixel PNG at the stable favicon URL and exports the 256-pixel touch icon.
 

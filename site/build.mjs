@@ -213,7 +213,7 @@ const home = `
         (item) =>
           `<li class="milestone"><span class="milestone-year">${item.year}</span><div><h3>${escape(item.host)}</h3><p>${escape(
             item.title
-          )}</p><p>${escape(item.detail)}</p>${item.tutorial ? `<a class="detail-link" href="./${tutorialRoute}">Slides, video and exercises →</a>` : ""}</div></li>`
+          )}</p><p>${escape(item.detail)}</p>${item.tutorial ? `<a class="detail-link" href="./${tutorialRoute}">Slides and exercises →</a>` : ""}</div></li>`
       )
       .join("")}</ul>
   </section>
@@ -237,19 +237,20 @@ const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research
     .join("")}
   <section class="contact" aria-label="Contact"><p>Interested in discussing this research?</p>${link(content.contact)}</section>`;
 
-function resourcePage({ title, byline, back, context, abstract, links, visual }) {
+function resourcePage({ title, byline, back, context, description, abstract, links, visual = "" }) {
   return `<article class="project">
     <header>
       <div class="project-context">${back}<span>${escape(context)}</span></div>
       <h1>${escape(title)}</h1>
       <p class="paper-byline">${byline}</p>
-      <div class="resource-links">${links.map((item) => link(item)).join("")}</div>
+      ${description ? `<p class="tutorial-description">${escape(description)}</p>
+      ` : ""}<div class="resource-links">${links.map((item) => link(item)).join("")}</div>
     </header>
     ${visual}
-    <section class="abstract">
+    ${abstract ? `<section class="abstract">
       <h2>Abstract</h2>
       ${abstract.map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}
-    </section>
+    </section>` : ""}
   </article>`;
 }
 
@@ -259,16 +260,14 @@ function tutorialPage() {
     title: `${title} | ${content.name}`,
     description: tutorial.description,
     route: tutorialRoute,
-    preview: tutorial.media,
     base: "../../",
     body: resourcePage({
       title,
       byline: `${escape(content.name)} · ${escape(tutorial.location)}`,
       back: '<a href="../../#talks">← Talks and tutorials</a>',
       context: `${host} · ${tutorial.date}`,
-      abstract: tutorial.abstract,
+      description: tutorial.description,
       links: tutorial.links,
-      visual: media({ title, media: tutorial.media }, "../../"),
     }),
   });
 }
