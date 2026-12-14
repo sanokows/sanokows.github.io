@@ -1,0 +1,175 @@
+<p>
+  A robot sees two cubes. It earns the same reward for putting blue on red as for putting red on blue.
+  Reaching halfway between them is a poor way to start either solution. How can we teach the same policy
+  to choose either cube from exactly the same starting position?
+</p>
+<p>
+  At the IEEE RAS Summer School in Chiemsee, I started with a smaller experiment. What happens when we train
+  a single Gaussian to sample from a distribution with 40 peaks? In the first two lessons you can try this
+  on a CPU and build a diffusion sampler. In the last two we follow the same idea back to the robot.
+  The page numbers refer to the downloadable slides above.
+</p>
+
+<h2>1. What does one Gaussian learn from 40 peaks?</h2>
+<p>
+  In the <a href="https://github.com/sanokows/SummerSchool/blob/main/L1-VariationalInference/gaussian_policy_student.ipynb">first notebook</a>,
+  each sample <math><mi>x</mi></math> is a point in the plane. Its reward <math><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math> is the log density of a mixture of 40
+  equally weighted Gaussians. We can evaluate the reward anywhere. We want to learn where to sample.
+</p>
+<p>
+  Choose a temperature <math><mrow><mi>𝒯</mi><mo>&gt;</mo><mn>0</mn></mrow></math>&NoBreak;. Our target density <math><msub><mi>p</mi><mi>𝒯</mi></msub></math> assigns more probability
+  to regions with high reward. At temperature one it recovers the original mixture.
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>p</mi><mi>𝒯</mi></msub><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>∝</mo><msup><mi>e</mi><mrow><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>/</mi><mi>𝒯</mi></mrow></msup><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">p_{\mathcal T}(x)\propto e^{R(x)/\mathcal T}.</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  We approximate this target with a Gaussian <math><msub><mi>q</mi><mi>θ</mi></msub></math> whose parameters <math><mi>θ</mi></math> determine its mean
+  and spread. Write <math><mi>ℋ</mi></math> for entropy, a measure of how spread out the samples are.
+  To see what to optimize, expand the Kullback–Leibler divergence from the Gaussian to the target.
+  The expected log density of the Gaussian is its negative entropy. The log density of the target
+  is the reward divided by temperature, up to a constant. Minimizing this divergence therefore amounts
+  to maximizing the following objective <math><msub><mi>J</mi><mi>𝒯</mi></msub></math>&NoBreak;.
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>J</mi><mi>𝒯</mi></msub><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mrow><mi>x</mi><mo>∼</mo><msub><mi>q</mi><mi>θ</mi></msub></mrow></msub><mrow><mo>[</mo><mi>R</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>+</mo><mi>𝒯</mi><mi>ℋ</mi><mrow><mo>(</mo><msub><mi>q</mi><mi>θ</mi></msub><mo>)</mo></mrow><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">J_{\mathcal T}(\theta)=\mathbb E_{x\sim q_\theta}[R(x)]+\mathcal T\mathcal H(q_\theta).</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  In the notebook you implement two ways to estimate its gradient. <strong>Reparameterization</strong>
+  follows how a sample moves when you change the Gaussian’s mean or spread. The <strong>log-derivative
+  trick</strong> uses each sample’s reward and entropy contribution to change how likely it is to appear again.
+</p>
+<figure>
+  <a href="../../assets/gaussian-training.png"><img src="../../assets/gaussian-training.png" width="1200" height="373" loading="lazy"
+    alt="Both gradient estimators concentrate blue samples near the same single peak. Their loss curves nearly coincide after 100 updates."></a>
+  <figcaption>After 800 updates, both methods have concentrated the Gaussian on one peak. Select the plot to enlarge it.</figcaption>
+</figure>
+<p>
+  <strong>Try it.</strong> Start at the default temperature of 0.5. Keep the seed fixed and try 0,
+  where the notebook optimizes reward alone, and then 2. Compare your gradients with the
+  <a href="https://github.com/sanokows/SummerSchool/blob/main/L1-VariationalInference/gaussian_policy_solution.ipynb">worked solution</a>.
+  A wider Gaussian can reach more peaks, but it also puts samples in the valleys between them.
+  How could we split that cloud?
+</p>
+
+<h2>2. How can one cloud of samples split into two?</h2>
+<p>
+  The <a href="https://github.com/sanokows/SummerSchool/blob/main/L2-DiffusionSamplers/diffusion_sampler_student.ipynb">second notebook</a>
+  starts in one dimension. Implement a step that shrinks each point toward zero and adds Gaussian noise.
+  Move the slider until the peaks at −3 and +3 merge. Then implement the reverse step. A supplied network
+  estimates the slope of the log density at each noise level. With that guidance, watch samples from a
+  single Gaussian separate into two groups again.
+</p>
+<p>
+  Back in two dimensions, we want to train the sampler ourselves. We can have many paths to the same
+  final point, so its density is hard to compute. For one recorded path, though, we know the density of
+  every transition in both directions. Let <math><msup><mi>x</mi><mi>K</mi></msup></math> be the starting noise, <math><msup><mi>x</mi><mn>0</mn></msup></math> the final point and
+  <math><msup><mi>x</mi><mrow><mn>0</mn><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>K</mi></mrow></msup></math> the entire path. Write <math><msub><mi>q</mi><mi>θ</mi></msub></math> for its density under the sampler and <math><mi>f</mi></math> for the density
+  of the forward noising steps starting from <math><msup><mi>x</mi><mn>0</mn></msup></math>&NoBreak;.
+</p>
+<p>
+  Compare the sampler’s paths with paths that start at the target and add noise. The divergence between
+  these path distributions bounds the divergence between the final point distributions from above.
+  The <a href="https://github.com/sanokows/SummerSchool/blob/ac3425afd88978c3d2b12c39dd258f9da5a3cc49/L2-DiffusionSamplers/lesson2_common.py#L417-L429">path cost in the notebook</a>
+  is the quantity we average over sampled paths to minimize that bound, up to a scale and a constant.
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><mo>−</mo><mi>R</mi><mrow><mo>(</mo><msup><mi>x</mi><mn>0</mn></msup><mo>)</mo></mrow><mo>+</mo><mi>𝒯</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><msub><mi>q</mi><mi>θ</mi></msub><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>0</mn><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>K</mi></mrow></msup><mo>)</mo></mrow></mrow><mrow><mi>f</mi><mrow><mo>(</mo><msup><mi>x</mi><mrow><mn>1</mn><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>K</mi></mrow></msup><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msup><mi>x</mi><mn>0</mn></msup><mo>)</mo></mrow></mrow></mfrac><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">-R(x^0)+\mathcal T\log\frac{q_\theta(x^{0:K})}{f(x^{1:K}\mid x^0)}.</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  <strong>Try it.</strong> Implement the two transition log densities and compare your code with the
+  <a href="https://github.com/sanokows/SummerSchool/blob/main/L2-DiffusionSamplers/diffusion_sampler_solution.ipynb">worked solution</a>.
+  Run each estimator from Lesson 1 with and without Langevin preconditioning. This adds a learned,
+  time-dependent multiple of the
+  <a href="https://github.com/sanokows/SummerSchool/blob/ac3425afd88978c3d2b12c39dd258f9da5a3cc49/L2-DiffusionSamplers/lesson2_common.py#L248-L260">clipped gradient of the target log density</a>
+  to the network’s prediction. Set the temperature to 1 in both notebooks for a direct comparison.
+</p>
+<p>
+  The notebook runs for 800 updates. The plots below come from two longer runs on page 37.
+  Both use the same seed, reparameterization, 24 denoising steps and temperature 1.
+  Compare which peaks the samples reach after 800 updates and after 26,000.
+</p>
+
+<!-- comparison -->
+
+<p>
+  In a separate evaluation at the end, we drew 5,000 fresh samples per model. We counted a peak if at least 0.5% of the samples
+  were closest to that peak and within 1.25 units of its center. In these two runs, the sampler reached
+  <strong>11 of 40 peaks without preconditioning</strong> and <strong>33 with it</strong>.
+</p>
+
+<h2>3. What changes when a sample is a trajectory?</h2>
+<p>
+  Suppose we now sample a whole trip through an environment. At time <math><mi>t</mi></math> a policy <math><msub><mi>q</mi><mi>θ</mi></msub></math> chooses an
+  action <math><msub><mi>a</mi><mi>t</mi></msub></math> in state <math><msub><mi>s</mi><mi>t</mi></msub></math>&NoBreak;. The environment gives a reward <math><msub><mi>r</mi><mi>t</mi></msub></math> and determines the next state.
+  We want trajectories with high total reward to be more likely.
+</p>
+<p>
+  As in Lesson 1, we weight the target by the exponential of reward divided by temperature. This time
+  we use the sum of rewards along a trajectory, and include the same initial state distribution and
+  environment dynamics as in our rollout. Those probabilities cancel in the log ratio. For a finite
+  episode this leaves the objective from Lesson 1 summed over all decisions.
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><mi>𝔼</mi><mrow><mo stretchy="true">[</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>t</mi></munder></mrow><mrow><mo stretchy="true">(</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><mi>𝒯</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>q</mi><mi>θ</mi></msub><mrow><mo>(</mo><msub><mi>a</mi><mi>t</mi></msub><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo></mrow><mo stretchy="true">)</mo></mrow><mo stretchy="true">]</mo></mrow><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">\mathbb E\left[\sum_t\left(r_t-\mathcal T\log q_\theta(a_t\mid s_t)\right)\right].</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  On pages 52–54,
+  an agent can turn left or right by 45 degrees for the same reward. Look at the action histogram
+  for <strong>one heading at a time</strong>. The Gaussian policy learned by Relative Entropy Pathwise
+  Policy Optimization (REPPO) favors one turn at each heading. Seeing both turns over a whole trip would tell us much less. The agent might
+  always turn left when facing north and right when facing south.
+</p>
+
+<h2>4. Which cube does the robot reach for first?</h2>
+<p>
+  Now put the diffusion sampler from Lesson 2 inside the policy from Lesson 3. Suppose it takes three
+  denoising steps to generate a command. Starting from noise <math><msup><mi>a</mi><mn>3</mn></msup></math>&NoBreak;, the policy proposes <math><msup><mi>a</mi><mn>2</mn></msup></math>&NoBreak;, then
+  <math><msup><mi>a</mi><mn>1</mn></msup></math> and finally <math><msup><mi>a</mi><mn>0</mn></msup></math>&NoBreak;. During all three decisions the robot is in the same physical state.
+</p>
+<p>
+  In a diffusion-augmented Markov decision process, each proposal becomes an action in its own right.
+  The next decision sees the physical state, the current proposal and how many steps remain.
+  Each step gets a learning signal from the two densities you implemented in Lesson 2.
+  Only the final command moves the robot. The <a href="../../research/da-mdp/">DA-MDP article</a>
+  derives that signal and shows where it enters the policy update.
+</p>
+<p>
+  Compare the histograms from page 62. Follow the cyan outline in each plot. In the Gaussian policy,
+  it peaks near −0.5. In the diffusion policy it peaks near both −0.5 and +0.5. The agent can now
+  choose either turn from the same heading.
+</p>
+<figure class="heading-histograms">
+  <div class="plot-pair">
+    <div>Gaussian REPPO<img src="../../assets/heading-reppo.png" width="384" height="381" loading="lazy"
+      alt="For any one heading, the Gaussian action density has one peak. Its position depends on the heading."></div>
+    <div>DA:REPPO<img src="../../assets/heading-da-reppo.png" width="384" height="381" loading="lazy"
+      alt="For each heading, the diffusion policy puts mass near both rewarding actions."></div>
+  </div>
+  <figcaption>Each color represents a different heading. The vertical scales differ. Compare the number of peaks within a single color.</figcaption>
+</figure>
+<p>
+  Now return to the two cubes on page 4.
+  Hold the starting positions fixed and follow the gripper. Across repeated attempts, the same policy can
+  reach for either cube first and finish the stack in either order.
+</p>

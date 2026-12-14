@@ -43,3 +43,17 @@ document.querySelectorAll('a[href="#background"]').forEach((link) => {
   });
 });
 revealBackground();
+
+for (const figure of document.querySelectorAll(".comparison")) {
+  const steps = figure.querySelector(".steps");
+  const buttons = steps.querySelectorAll("button");
+  const plots = figure.querySelectorAll("[data-step]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+      for (const plot of plots) plot.toggleAttribute("hidden", plot.dataset.step !== button.value);
+      figure.querySelector("[aria-live]").textContent = button.dataset.caption;
+    });
+  }
+  steps.hidden = false;
+}

@@ -2,6 +2,14 @@
 
 This is the active source for the classic academic layout. The homepage contains a short biography, portrait, six selected papers, playable videos for DiPLO, FERPO, DA-MDP, and DiffUCO, expandable academic background, selected honors, invited talks and tutorials, and contact links including LinkedIn. `/publications/` lists journal papers, conference papers, preprints, and workshop papers by year, with links to papers, code, and original social posts.
 
+DA-MDP leads the homepage selection. Its title and those of DiPLO, FERPO, DiffUCO and SDDS link to research posts. Each publication with a `project` object in `content.json` gets its own page at `/research/<id>/` and an entry in the sitemap. Each post follows the paper’s motivation, mathematical argument and results. Its heading and author list come from the publication record. The project object provides the short name, search metadata and optional video caption. Write the article body in `posts/<id>.html` with paragraphs, section headings and links to the relevant pages of the paper. Insert `<!-- video -->` where the publication’s player belongs. For a post without video, supply a static `project.figure` for link previews and reference it in the article. The build supplies the heading, byline, estimated reading time, publication details and related links.
+
+Equations use native MathML and the local STIX Two Math font. Group displayed formulas in a `div.equation` so they can wrap independently on small screens. Keep the TeX transcription inside each displayed formula’s `annotation` in sync with the MathML. The sampling posts use K for the number of steps. DiffUCO uses temperature T and SDDS uses inverse temperature β. Link the relevant derivation and the corresponding lines of the public implementation.
+
+The IEEE RAS Summer School entry in `talks` supplies the tutorial metadata and links. Its article lives in `posts/diffusion-rl.html` and appears at `/tutorials/diffusion-rl/`. The lecture deck stays in the public course repository. The build replaces `<!-- comparison -->` in the tutorial and `<!-- critic -->` in FERPO with inline SVG from `figures.mjs`. JavaScript lets readers change the displayed step. The final plots and captions are available without it.
+
+The `logo` setting in `content.json` accepts `golden-core` or `pixel-galaxy`. Both designs are in `logos/` at 96, 256 and 512 pixels. The homepage uses the selected logo as an accessible link with the author’s name in the introduction. Interior pages keep the name beside the logo. The build reuses the 96-pixel PNG at the stable favicon URL and exports the 256-pixel touch icon.
+
 ## Develop
 
 Requires Node.js 22 or later. Building and checking do not require `npm install`.
@@ -24,7 +32,7 @@ The illustration sits in the outer left margin, outside the unchanged 940-pixel 
 
 - `content.json`: biography, affiliation, profile and contact links, academic background, selected honors, invited talks, publication list, and homepage paper IDs.
 - `assets/site.css`: responsive layout and light/dark colors. The design follows the operating system's appearance.
-- `assets/site.js`: progressive video controls and opening academic background from a navigation link. Content and native video controls also work without JavaScript.
+- `assets/site.js`: video controls, plot selection and the academic background link. Content and native video controls also work without JavaScript.
 - `build.mjs`: shared navigation, page markup, and build output.
 - `MEDIA.md`: provenance for the portrait, footage, typeface, and factual content.
 

@@ -5,11 +5,11 @@
   "url": "https://sanokows.github.io",
   "affiliation": "ATARI Lab · Technical University of Munich",
   "affiliationUrl": "https://www.ce.cit.tum.de/en/aipd/members/sebastian-sanokowski/",
-  "topics": "Generative models · Optimization · Robotics",
-  "description": "Sebastian Sanokowski researches generative models for optimization, sampling, and robot learning at the ATARI Lab, Technical University of Munich.",
+  "topics": "Diffusion RL · Optimization · Robotics",
+  "description": "I study Diffusion RL at TUM’s ATARI Lab. Watch a humanoid robot adapt to a moving goal and explore my papers and code on robotics and optimization.",
   "biography": [
-    "I develop generative models for optimization, sampling, and decision-making. I am interested in how diffusion models can learn from objectives and rewards.",
-    "My work connects mathematical foundations with applications in combinatorial optimization and robot learning."
+    "How can we train a generative model to solve a problem without a dataset of example solutions?",
+    "I develop diffusion models and sampling algorithms that learn from objectives and rewards. My research connects the mathematical foundations of generative modeling with applications in combinatorial optimization, reinforcement learning, and robotics."
   ],
   "socials": [
     {
@@ -54,16 +54,22 @@
       "title": "MSc and BSc in Physics"
     }
   ],
-  "selected": ["diplo", "ferpo", "da-mdp", "diffusion-bridge-losses", "sdds", "diffuco"],
+  "selected": ["da-mdp", "diplo", "ferpo", "diffusion-bridge-losses", "sdds", "diffuco"],
   "publications": [
     {
       "id": "diplo",
+      "project": {
+        "name": "DiPLO",
+        "headline": "Diffusion planning for humanoid robots",
+        "description": "How DiPLO combines diffusion planning and reinforcement learning to help a humanoid robot pick up an object, carry it and adapt when the goal moves.",
+        "caption": "At 2:37, watch how a quarter turn changes the robot’s path."
+      },
       "title": "DiPLO: Self-distilled Diffusion Planning for Loco-manipulation",
       "authors": "Shafeef Omar, Sebastian Sanokowski, Elham Daneshmand, Dian Yu, Daniel Cremers, Cordelia Schmid, Majid Khadiv",
       "shortAuthors": "Shafeef Omar, Sebastian Sanokowski, et al.",
       "year": 2026,
       "venue": "Preprint",
-      "summary": "Learning to plan and execute whole-body robot motions.",
+      "summary": "We combine self-distillation and diffusion reinforcement learning to plan whole-body motions for a humanoid robot.",
       "links": [
         {
           "label": "Paper",
@@ -72,6 +78,10 @@
         {
           "label": "Project",
           "url": "https://atarilab.github.io/diplo-website/"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/Atarilab/diplo-dataset"
         },
         {
           "label": "Video on LinkedIn",
@@ -95,6 +105,12 @@
     },
     {
       "id": "ferpo",
+      "project": {
+        "name": "FERPO",
+        "headline": "Maximum-entropy reinforcement learning",
+        "description": "How FERPO derives a target action distribution and uses forward KL to improve a maximum-entropy policy from critic values alone.",
+        "caption": "Two curves can agree on the value and disagree on the slope."
+      },
       "title": "FERPO: Forward Entropy-Regularized Policy Optimization",
       "authors": "Sebastian Sanokowski, Alireza Sarmadi, Majid Khadiv",
       "year": 2026,
@@ -182,6 +198,12 @@
     },
     {
       "id": "da-mdp",
+      "project": {
+        "name": "DA-MDP",
+        "headline": "Diffusion-augmented Markov decision processes for reinforcement learning",
+        "description": "We derive diffusion-augmented Markov decision processes from variational inference and train policies one denoising decision at a time.",
+        "caption": "At 1:48, watch the same policy turn the block in opposite directions."
+      },
       "title": "Diffusion-Augmented Markov Decision Processes for Maximum Entropy Reinforcement Learning",
       "authors": "Sebastian Sanokowski, Kaustubh Patil, Majid Khadiv",
       "year": 2025,
@@ -193,8 +215,12 @@
           "url": "https://arxiv.org/abs/2512.02019"
         },
         {
-          "label": "Code",
+          "label": "JAX",
           "url": "https://github.com/sanokows/Diffusion-Augmented-Markov-Decision-Processes"
+        },
+        {
+          "label": "PyTorch",
+          "url": "https://github.com/Atarilab/DA_MDP_pytorch"
         },
         {
           "label": "Video on LinkedIn",
@@ -213,7 +239,7 @@
         "muted": false,
         "loop": false
       },
-      "summary": "Training diffusion policies to learn multiple ways of solving the same task."
+      "summary": "We treat each denoising step as an individual decision to train diffusion policies with maximum entropy reinforcement learning."
     },
     {
       "id": "diffusion-bridge-losses",
@@ -248,6 +274,12 @@
     },
     {
       "id": "sdds",
+      "project": {
+        "name": "SDDS",
+        "headline": "Scalable discrete diffusion samplers",
+        "description": "How scalable discrete diffusion samplers train on a few steps of a long path, and how path probabilities help estimate the energy of an Ising magnet.",
+        "figure": "assets/ising-spins.png"
+      },
       "title": "Scalable Discrete Diffusion Samplers: Combinatorial Optimization and Statistical Physics",
       "authors": "Sebastian Sanokowski, Wilhelm Berghammer, Martin Ennemoser, Haoyu Peter Wang, Sepp Hochreiter, Sebastian Lehner",
       "year": 2025,
@@ -258,15 +290,25 @@
           "url": "https://openreview.net/forum?id=peNgxpbdxB"
         },
         {
+          "label": "Poster",
+          "url": "https://iclr.cc/media/iclr-2025/Slides/28285_IP1UnVK.pdf"
+        },
+        {
           "label": "Code",
           "url": "https://github.com/ml-jku/DIffUCO"
         }
       ],
       "shortAuthors": "Sebastian Sanokowski, Wilhelm Berghammer, et al.",
-      "summary": "Scalable diffusion sampling for discrete optimization and statistical physics."
+      "summary": "We train discrete diffusion samplers on minibatches of denoising steps and use them to solve graph problems and estimate physical observables."
     },
     {
       "id": "diffuco",
+      "project": {
+        "name": "DiffUCO",
+        "headline": "Diffusion models for combinatorial optimization",
+        "description": "How DiffUCO uses a variational bound on the reverse KL divergence to learn MaxCut from a scoring rule, without a dataset of solved graphs.",
+        "caption": "DiffUCO refines a solution over several denoising steps."
+      },
       "title": "A Diffusion Model Framework for Unsupervised Neural Combinatorial Optimization",
       "authors": "Sebastian Sanokowski, Sepp Hochreiter, Sebastian Lehner",
       "year": 2024,
@@ -351,7 +393,18 @@
       "year": 2026,
       "host": "IEEE RAS Summer School",
       "title": "From Variational Inference to Diffusion-Based Reinforcement Learning",
-      "detail": "Tutorial and hands-on lab with Prof. Majid Khadiv · Chiemsee, Germany"
+      "detail": "Tutorial and hands-on lab with Prof. Majid Khadiv · Chiemsee, Germany",
+      "tutorial": {
+        "slug": "diffusion-rl",
+        "title": "From variational inference to diffusion reinforcement learning",
+        "description": "Four lessons from the IEEE RAS Summer School. Fit a Gaussian, train a diffusion sampler and see how a robot can learn two ways to stack a pair of cubes.",
+        "figure": "assets/gaussian-training.png",
+        "caption": "A Gaussian policy learning to sample from a mixture of 40 Gaussians.",
+        "links": [
+          { "label": "Slides (PDF, 63 MB)", "url": "https://raw.githubusercontent.com/sanokows/SummerSchool/main/Slides/main.pdf" },
+          { "label": "Notebooks", "url": "https://github.com/sanokows/SummerSchool" }
+        ]
+      }
     },
     {
       "year": 2025,

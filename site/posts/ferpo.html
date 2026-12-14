@@ -1,0 +1,207 @@
+<h2>Motivation</h2>
+<p>
+  Many reinforcement learning algorithms for continuous control improve a policy by differentiating
+  a learned critic with respect to the action. We usually train the critic to predict returns.
+  Accurate predictions alone give no guarantee that their derivatives are accurate.
+</p>
+<p>
+  We introduce Forward Entropy-Regularized Policy Optimization (FERPO), an on-policy algorithm that
+  uses the critic’s values to construct a target distribution over actions. We fit the policy to
+  this target using forward KL divergence and self-normalized importance sampling. This lets us
+  optimize a maximum-entropy policy without taking action derivatives of the critic.
+  We report <a href="#rebuttal">three additional experiments from our rebuttal</a> below.
+</p>
+
+<!-- video -->
+
+<h2>Deriving the target action distribution</h2>
+<p>
+  Fix a state visited by the policy <math><msub><mi>π</mi><mi>roll</mi></msub></math> that collected the current rollout.
+  All action densities below are conditional on this state. For action <math><mi>a</mi></math>&NoBreak;, let <math><mrow><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow></math> be the
+  expected discounted return from taking <math><mi>a</mi></math> and following <math><msub><mi>π</mi><mi>roll</mi></msub></math> thereafter,
+  including entropy bonuses at future decisions.
+</p>
+<p>
+  We first optimize over all action densities <math><mi>q</mi></math>&NoBreak;. Let <math><mrow><mi>τ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> weight the entropy
+  <math><mrow><mi>ℋ</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><msub><mi>𝔼</mi><mi>q</mi></msub><mrow><mo>[</mo><mi>log</mi><mspace width="0.14em"></mspace><mi>q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math>&NoBreak;. A second coefficient <math><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> penalizes the
+  Kullback–Leibler divergence <math><msub><mi>D</mi><mi>KL</mi></msub></math> from <math><mi>q</mi></math> to the rollout policy.
+  At fixed coefficients we <a href="https://arxiv.org/pdf/2610.02198#page=3">maximize</a>
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>𝔼</mi><mi>q</mi></msub><mrow><mo>[</mo><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>+</mo><mi>τ</mi><mi>ℋ</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow><mo>−</mo><mi>λ</mi><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><mi>q</mi><mo stretchy="false" lspace="0.14em" rspace="0.14em">∥</mo><msub><mi>π</mi><mi>roll</mi></msub><mo>)</mo></mrow><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">\mathbb E_q[Q(a)]+\tau\mathcal H(q)-\lambda D_{\mathrm{KL}}(q\|\pi_{\mathrm{roll}}).</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  Expanding the KL adds <math><mrow><mi>λ</mi><mi>ℋ</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow></math> and <math><mrow><mi>λ</mi><msub><mi>𝔼</mi><mi>q</mi></msub><mrow><mo>[</mo><mi>log</mi><mspace width="0.14em"></mspace><msub><mi>π</mi><mi>roll</mi></msub><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math>&NoBreak;.
+  At the optimum <math><msup><mi>q</mi><mo stretchy="false">∗</mo></msup></math>&NoBreak;, moving an infinitesimal amount of probability between actions must give
+  zero first-order gain. The derivative with respect to density must therefore equal a constant
+  <math><mi>C</mi></math> across actions. Absorbing action-independent terms into <math><mi>C</mi></math> gives
+</p>
+<div class="equation continued">
+  <math display="block">
+    <semantics>
+      <mrow><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>+</mo><mi>λ</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>π</mi><mi>roll</mi></msub><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow>
+      <annotation encoding="application/x-tex">Q(a)+\lambda\log\pi_{\mathrm{roll}}(a)</annotation>
+    </semantics>
+  </math>
+  <math display="block">
+    <semantics>
+      <mrow><mo>−</mo><mrow><mo>(</mo><mi>τ</mi><mo>+</mo><mi>λ</mi><mo>)</mo></mrow><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msup><mi>q</mi><mo stretchy="false">∗</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mi>C</mi><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">-(\tau+\lambda)\log q^*(a)=C.</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  Solving for the log density and exponentiating gives the
+  <a href="https://arxiv.org/pdf/2610.02198#page=4">target</a> up to normalization.
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msup><mi>q</mi><mo stretchy="false">∗</mo></msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>∝</mo><msup><mi>e</mi><mrow><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mi>/</mi><mrow><mo>(</mo><mi>τ</mi><mo>+</mo><mi>λ</mi><mo>)</mo></mrow></mrow></msup><msub><mi>π</mi><mi>roll</mi></msub><msup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mrow><mi>λ</mi><mi>/</mi><mrow><mo>(</mo><mi>τ</mi><mo>+</mo><mi>λ</mi><mo>)</mo></mrow></mrow></msup><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">q^*(a)\propto e^{Q(a)/(\tau+\lambda)}\pi_{\mathrm{roll}}(a)^{\lambda/(\tau+\lambda)}.</annotation>
+    </semantics>
+  </math>
+</div>
+
+<h2>Fitting the policy by forward KL</h2>
+<p>
+  Substituting <math><mrow><mi>log</mi><mspace width="0.14em"></mspace><msup><mi>q</mi><mo stretchy="false">∗</mo></msup></mrow></math> into the original objective shows that maximizing it over a neural policy
+  <math><msub><mi>π</mi><mi>θ</mi></msub></math> with parameters <math><mi>θ</mi></math> minimizes <math><mrow><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false" lspace="0.14em" rspace="0.14em">∥</mo><msup><mi>q</mi><mo>∗</mo></msup><mo>)</mo></mrow></mrow></math>&NoBreak;.
+  FERPO reverses the arguments during fitting. Holding the target fixed gives
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mo>∇</mo><mi>θ</mi></msub><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><msup><mi>q</mi><mo stretchy="false">∗</mo></msup><mo stretchy="false" lspace="0.14em" rspace="0.14em">∥</mo><msub><mi>π</mi><mi>θ</mi></msub><mo>)</mo></mrow><mo>=</mo><mo>−</mo><msub><mi>𝔼</mi><mrow><mi>a</mi><mo>∼</mo><msup><mi>q</mi><mo stretchy="false">∗</mo></msup></mrow></msub><mrow><mo>[</mo><msub><mo>∇</mo><mi>θ</mi></msub><mi>log</mi><mspace width="0.14em"></mspace><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">\nabla_\theta D_{\mathrm{KL}}(q^*\|\pi_\theta)=-\mathbb E_{a\sim q^*}[\nabla_\theta\log\pi_\theta(a)].</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  This gradient only differentiates the policy log density. To estimate it, we draw <math><mi>K</mi></math> candidate
+  actions <math><msub><mi>a</mi><mi>i</mi></msub></math> from <math><msub><mi>π</mi><mi>roll</mi></msub></math>&NoBreak;. We divide the target density by the sampling density
+  to correct the expectation and replace <math><mi>Q</mi></math> by the learned critic <math><msub><mi>Q</mi><mi>ϕ</mi></msub></math> with parameters <math><mi>ϕ</mi></math>&NoBreak;.
+  The exponent of <math><msub><mi>π</mi><mi>roll</mi></msub></math> in the ratio becomes
+  <math><mrow><mi>λ</mi><mi>/</mi><mrow><mo>(</mo><mi>τ</mi><mo>+</mo><mi>λ</mi><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>=</mo><mo>−</mo><mi>τ</mi><mi>/</mi><mrow><mo>(</mo><mi>τ</mi><mo>+</mo><mi>λ</mi><mo>)</mo></mrow></mrow></math>&NoBreak;. Thus the log ratio <math><msub><mi>ℓ</mi><mi>i</mi></msub></math>&NoBreak;, up to a shared constant,
+  and normalized weight <math><msub><mi>w</mi><mi>i</mi></msub></math> are
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>ℓ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>ϕ</mi></msub><mrow><mo>(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>)</mo></mrow><mo>−</mo><mi>τ</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>π</mi><mi>roll</mi></msub><mrow><mo>(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow><mrow><mi>τ</mi><mo>+</mo><mi>λ</mi></mrow></mfrac><mo>,</mo></mrow>
+      <annotation encoding="application/x-tex">\ell_i=\frac{Q_\phi(a_i)-\tau\log\pi_{\mathrm{roll}}(a_i)}{\tau+\lambda},</annotation>
+    </semantics>
+  </math>
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>ℓ</mi><mi>i</mi></msub></msup><mrow><msubsup><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></msubsup><msup><mi>e</mi><msub><mi>ℓ</mi><mi>j</mi></msub></msup></mrow></mfrac><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">w_i=\frac{e^{\ell_i}}{\sum_{j=1}^K e^{\ell_j}}.</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  The <a href="https://github.com/Atarilab/FERPO/blob/ef9507d4d69a56b72a3a4900ac62b17283acafd5/rsl_rl/algorithms/ferpo.py#L191-L209">per-state softmax</a>
+  cancels the normalizer. We hold the weights fixed and minimize the
+  <a href="https://github.com/Atarilab/FERPO/blob/ef9507d4d69a56b72a3a4900ac62b17283acafd5/rsl_rl/algorithms/ferpo.py#L127-L131">weighted negative log likelihood</a>
+  <math><mrow><mo>−</mo><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo>(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow></math> across rollout states.
+  As in <a href="https://arxiv.org/pdf/2610.02198#page=5">Maximum a Posteriori Policy Optimization</a>,
+  the fit uses forward KL. FERPO retains future entropy bonuses in the critic and separately controls the
+  concentration of the weights. When a few candidates carry nearly all the weight, the effective
+  sample size falls. If the mean log <a href="https://arxiv.org/pdf/2610.02198#page=4">normalized effective sample size</a>
+  falls below its target, we increase <math><mi>λ</mi></math>&NoBreak;, reducing differences between the log weights.
+</p>
+
+<h2>Results and sampling limitations</h2>
+<p>
+  Self-normalization can bias the gradient at finite <math><mi>K</mi></math>&NoBreak;. For the
+  <a href="https://arxiv.org/pdf/2610.02198#page=6">two-well cost</a> <math><mrow><mi>c</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>0.1</mn><mi>a</mi></mrow></math>&NoBreak;,
+  we used an exact critic <math><mrow><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mi>c</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mrow></math> and a Gaussian policy with mean −0.6 and standard deviation 0.4.
+  At <math><mrow><mi>τ</mi><mo>=</mo><mn>0.1</mn></mrow></math> and <math><mrow><mi>λ</mi><mo>=</mo><mn>0.05</mn></mrow></math>&NoBreak;, the exact forward-KL update moves the mean toward the better well on the right. With 1,024 samples,
+  only 26.4% of batches recovered this direction. Doubling the sampling standard deviation and correcting
+  the importance weights raised this to 98.9% for the same target.
+</p>
+<p>
+  On <a href="https://arxiv.org/pdf/2610.02198#page=9">ManiSkill</a>, FERPO reached high success
+  rates with fewer interactions than Relative Entropy Pathwise Policy Optimization (REPPO).
+  Both finished near 96% success by interquartile mean. REPPO achieved higher aggregate returns
+  on the G1 and T1 locomotion tasks.
+</p>
+
+<h2 id="rebuttal">Additional experiments from the November 2026 rebuttal</h2>
+<h3>Critic value and derivative errors</h3>
+<p>
+  In a one-step problem with <math><mrow><mi>a</mi><mo>∈</mo><mrow><mo>(</mo><mo>−</mo><mn>1,1</mn><mo>)</mo></mrow></mrow></math> and reward <math><mrow><mi>Q</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mn>0.5</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>&NoBreak;, we added an error
+  <math><msub><mi>e</mi><mi>n</mi></msub></math> to the critic while keeping the reward fixed. For an integer <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math>&NoBreak;,
+</p>
+<div class="equation">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>e</mi><mi>n</mi></msub><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>a</mi><mo>)</mo></mrow></mrow><mi>n</mi></mfrac><mo>,</mo></mrow>
+      <annotation encoding="application/x-tex">e_n(a)=\frac{\cos(n^2 a)}{n},</annotation>
+    </semantics>
+  </math>
+  <math display="block">
+    <semantics>
+      <mrow><msubsup><mi>e</mi><mi>n</mi><mo lspace="0em" rspace="0em">′</mo></msubsup><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mi>n</mi><mrow><mspace width="0.1667em"></mspace><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mi>a</mi><mo>)</mo></mrow><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">e_n&#x27;(a)=-n\sin(n^2 a).</annotation>
+    </semantics>
+  </math>
+</div>
+<p>
+  The maximum value error shrinks as <math><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow></math>&NoBreak;, while the maximum derivative error grows as <math><mi>n</mi></math>&NoBreak;.
+  The derivative errors can cancel in expectation but increase the noise in REPPO’s sampled gradient.
+  Both methods used 64 critic queries per update.
+</p>
+
+<!-- critic -->
+
+<table class="results">
+  <caption>True reward after 512 updates, excluding entropy, averaged over 20 paired seeds. The best possible reward is zero.</caption>
+  <thead><tr><th scope="col">Critic</th><th scope="col">FERPO</th><th scope="col">REPPO</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Exact</th><td>−0.049</td><td>−0.045</td></tr>
+    <tr><th scope="row"><math><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow></math></th><td>−0.048</td><td>−0.046</td></tr>
+    <tr><th scope="row"><math><mrow><mi>n</mi><mo>=</mo><mn>64</mn></mrow></math></th><td>−0.049</td><td>−0.141</td></tr>
+    <tr><th scope="row"><math><mrow><mi>n</mi><mo>=</mo><mn>256</mn></mrow></math></th><td>−0.049</td><td>−0.414</td></tr>
+  </tbody>
+</table>
+<p>
+  At <math><mrow><mi>n</mi><mo>=</mo><mn>256</mn></mrow></math> the critic was accurate to within 0.004 everywhere. FERPO matched its exact-critic
+  reward to three decimals, while REPPO’s mean reward fell from −0.045 to −0.414.
+</p>
+
+<h3>Repeated updates with limited action samples</h3>
+<p>
+  On the two-well problem above we drew 16 fresh actions per update for 80 updates with an exact critic.
+  We fixed the standard deviation at 0.4, <math><mrow><mi>τ</mi><mo>=</mo><mn>0.1</mn></mrow></math>&NoBreak;, <math><mrow><mi>λ</mi><mo>=</mo><mn>0.05</mn></mrow></math> and the step size at 0.05.
+  We counted runs whose final mean lay to the right of −0.0483, the local maximum of the expected cost
+  separating the two minima.
+</p>
+<table class="results">
+  <caption>Fraction of runs ending on the better side, with 2,000 paired runs per starting mean.</caption>
+  <thead><tr><th scope="col">Initial mean</th><th scope="col">FERPO</th><th scope="col">REPPO</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">−0.6</th><td>0.70%</td><td>0.00%</td></tr>
+    <tr><th scope="row">−0.4</th><td>3.80%</td><td>0.00%</td></tr>
+    <tr><th scope="row">−0.2</th><td>22.95%</td><td>0.00%</td></tr>
+    <tr><th scope="row">−0.1</th><td>44.40%</td><td>3.80%</td></tr>
+  </tbody>
+</table>
+<p>
+  The exact forward-KL update pointed right at all four initial means. Even at the closest starting
+  point, more than half of the sampled FERPO runs ended on the worse side.
+</p>
+
+<h3>Averaging over states</h3>
+<p>
+  On dense-reward AcrobotSwingup we froze the policy, critic and multipliers after 29.88 million
+  interactions. We compared gradients estimated with 16 actions per state against a reference using
+  tens of thousands per state. Increasing the batch from 8 to 2,048 states raised mean cosine similarity
+  from <strong>0.749 to 0.981</strong> across eight model and state-sample combinations. Relative bias
+  remained 14% at 2,048 states. Both estimates use the same critic, so this measures sampling error alone.
+</p>
