@@ -13,3 +13,5 @@ vendor
 .idea
 dist/
 .preview/
+
+/Backups/*.zip

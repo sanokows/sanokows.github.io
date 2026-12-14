@@ -89,50 +89,42 @@ assert.match(homepage, /<meta name="description" content="[^"]*Diffusion RL/);
 assert.equal((homepage.match(/<p class="biography">/g) || []).length, content.biography.length);
 assert.match(homepage, /<a class="wordmark" [^>]+aria-label="[^"]+ home"><img [^>]+><\/a>/);
 const bibliography = await readFile(path.join(dist, "publications/index.html"), "utf8");
-const tutorial = await readFile(path.join(dist, tutorialRoute, "index.html"), "utf8");
-assert.ok(tutorial.includes(`<h1>${course.title}</h1>`));
-assert.ok(tutorial.includes(`src="../../${course.figure}"`));
-assert.equal((tutorial.match(/<h2>\d\./g) || []).length, 4);
-assert.ok(tutorial.includes('href="../../research/da-mdp/"'));
-assert.ok(tutorial.includes("gaussian_policy_student.ipynb") && tutorial.includes("diffusion_sampler_student.ipynb"));
-assert.ok(tutorial.includes("Slides/main.pdf"));
-function checkComparison(html) {
-  const stages = [...html.matchAll(/<button type="button" value="(\d+)" aria-pressed="(true|false)" data-caption="([^"]+)"/g)];
-  assert.ok(stages.length > 1);
-  assert.equal(stages.filter(([, , selected]) => selected === "true").length, 1);
-  for (const [, step, selected, caption] of stages) {
-    const plot = `<path data-step="${step}"${selected === "true" ? "" : " hidden"} d="M`;
-    assert.equal(html.split(plot).length - 1, 2, `Missing pair of plots for step ${step}`);
-    if (selected === "true") assert.ok(html.includes(`<strong aria-live="polite">${caption}</strong>`));
-  }
-}
-checkComparison(tutorial);
-for (const project of projects) {
-  const route = `research/${project.id}/`;
-  assert.ok(homepage.includes(`href="./${route}"`) && bibliography.includes(`href="../${route}"`), `Missing link to ${route}`);
-  const html = await readFile(path.join(dist, route, "index.html"), "utf8");
-  if (project.id === "ferpo") checkComparison(html);
-  assert.ok(html.includes(`<title>${project.project.name}`));
-  assert.ok(html.includes(`<h1>${project.title}</h1>`), `Missing original title in ${route}`);
-  const authorLine = html.match(/<p class="paper-byline">(.*?)<\/p>/)?.[1];
-  assert.equal(authorLine?.replace(/<[^>]+>/g, ""), project.authors, `Incorrect author list in ${route}`);
+function checkResourcePage(html, abstract, links, media) {
   assert.equal((html.match(/<article class="project">/g) || []).length, 1);
-  assert.ok((html.match(/<h2>/g) || []).length >= 3, `Missing post sections in ${route}`);
-  assert.match(html, /href="https:\/\/[^"]+#page=\d+"/, `Missing paper reference in ${route}`);
-  const formulas = html.match(/<math display="block">[\s\S]*?<\/math>/g) ?? [];
-  assert.ok(formulas.length >= 3, `Missing core equations in ${route}`);
-  for (const formula of formulas) {
-    assert.match(formula, /<annotation encoding="application\/x-tex">[^<]+<\/annotation>/);
-  }
-  if (project.id !== "diplo") {
-    assert.match(html, /href="https:\/\/github\.com\/[^"]+\/blob\/[^"]+#L\d+/, `Missing implementation reference in ${route}`);
-  }
-  assert.ok(html.includes(`content="${origin}/${project.media?.poster || project.project.figure}"`));
-  if (project.media) {
-    assert.ok(html.includes(`<source src="../../${project.media.video}"`));
+  assert.match(html, /<h2>Abstract<\/h2>/);
+  assert.ok(Array.isArray(abstract) && abstract.length);
+  const section = html.match(/<section class="abstract">([\s\S]+?)<\/section>/)?.[1];
+  const paragraphs = [...section.matchAll(/<p>(.*?)<\/p>/g)].map(([, text]) =>
+    text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+  );
+  assert.deepEqual(paragraphs, abstract, "Abstract differs from the publication record");
+  assert.doesNotMatch(html, /<math\b|<table\b|class="post-body"|min read|id="rebuttal"/);
+  for (const link of links) assert.ok(html.includes(`href="${link.url}"`), `Missing ${link.label}`);
+  if (media) {
+    assert.ok(html.includes(`<source src="../../${media.video}"`));
+    assert.ok(html.includes(`poster="../../${media.poster}"`));
+    assert.ok(html.includes(`href="${media.source}"`));
+    assert.match(html, /<video controls[^>]*preload="none"/);
   } else {
     assert.doesNotMatch(html, /<video\b|class="video-play"/);
-    assert.ok(html.includes(`src="../../${project.project.figure}"`));
+  }
+}
+const tutorial = await readFile(path.join(dist, tutorialRoute, "index.html"), "utf8");
+checkResourcePage(tutorial, course.abstract, course.links, course.media);
+assert.match(tutorial, /href="https:\/\/raw\.githubusercontent\.com\/sanokows\/SummerSchool\/main\/Slides\/main\.pdf" download/);
+assert.ok(tutorial.includes("gaussian_policy_student.ipynb") && tutorial.includes("diffusion_sampler_student.ipynb"));
+for (const paper of projects) {
+  const route = `research/${paper.id}/`;
+  assert.ok(homepage.includes(`href="./${route}"`) && bibliography.includes(`href="../${route}"`), `Missing link to ${route}`);
+  const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+  checkResourcePage(html, paper.project.abstract, paper.links, paper.media);
+  assert.ok(html.includes(`<title>${paper.project.name}`));
+  assert.ok(html.includes(`<h1>${paper.title}</h1>`), `Missing original title in ${route}`);
+  const authorLine = html.match(/<p class="paper-byline">(.*?)<\/p>/)?.[1];
+  assert.equal(authorLine?.replace(/<[^>]+>/g, ""), paper.authors, `Incorrect author list in ${route}`);
+  if (paper.project.poster) {
+    assert.ok(html.includes(`src="../../${paper.project.poster}"`));
+    assert.ok(html.includes(`class="poster" href="${paper.links.find((i) => i.label === "Poster").url}"`));
   }
 }
 assert.ok(!outputFiles.some((file) => path.basename(file).startsWith("sdds-results.")), "Retired SDDS media in build.");

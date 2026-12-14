@@ -62,7 +62,11 @@
         "name": "DiPLO",
         "headline": "Diffusion planning for humanoid robots",
         "description": "How DiPLO combines diffusion planning and reinforcement learning to help a humanoid robot pick up an object, carry it and adapt when the goal moves.",
-        "caption": "At 2:37, watch how a quarter turn changes the robot’s path."
+        "abstract": [
+          "Humanoid loco-manipulation is particularly challenging because it requires coordinating locomotion, balance, and object interaction, making it difficult to learn from limited demonstrations or from scratch through Reinforcement Learning (RL). We introduce DiPLO (self-distilled Diffusion Planning for Loco-manipulation), a framework that combines a self-distilled diffusion planner with a low-level whole-body tracking policy. Our planner is pretrained via supervised learning on motions derived from human-to-humanoid retargeting, while the tracker is trained via RL to execute them.",
+          "DiPLO centers around two complementary post-training stages. First, we introduce Self-Distillation Diffusion Policy Optimisation (SD:DPO) to remove the planner’s dependence on strong task conditioning, which we identify as a crucial ingredient for effective pretraining, as downstream fine-tuning does not recover comparable performance when it is omitted. We then fine-tune this distilled model with Diffusion-Augmented Proximal Policy Optimization (DA:PPO), a maximum-entropy RL method for diffusion models, to improve task success and align generated plans with the frozen tracker’s execution capabilities.",
+          "Together, these stages enable motion generation through state-history and goal conditioning alone, enabling ∼99% task success in pick-carry-place tasks, compared to just 45% for the pretrained model. The resulting planner also generates motions for unseen object goals, with further evaluations on kicking and pushing/pulling tasks. Finally, we deploy our pipeline on the hardware, using our DA:PPO planner-tracker on a Unitree G1, achieving repeated successful executions without any real-world fine-tuning."
+        ]
       },
       "title": "DiPLO: Self-distilled Diffusion Planning for Loco-manipulation",
       "authors": "Shafeef Omar, Sebastian Sanokowski, Elham Daneshmand, Dian Yu, Daniel Cremers, Cordelia Schmid, Majid Khadiv",
@@ -109,7 +113,11 @@
         "name": "FERPO",
         "headline": "Maximum-entropy reinforcement learning",
         "description": "How FERPO derives a target action distribution and uses forward KL to improve a maximum-entropy policy from critic values alone.",
-        "caption": "Two curves can agree on the value and disagree on the slope."
+        "abstract": [
+          "Several state-of-the-art methods for online reinforcement learning in continuous control improve policies using action gradients of a learned critic. However, critics are typically trained to predict returns, and accurate value predictions do not necessarily yield accurate action derivatives, potentially leading to unreliable policy updates. We propose Forward Entropy-Regularized Policy Optimization (FERPO), an on-policy maximum entropy reinforcement learning algorithm that performs policy improvement using critic values without differentiating the critic with respect to actions.",
+          "FERPO derives an optimal target action distribution from a policy-improvement objective regularized by entropy and Kullback–Leibler (KL) divergence. We then fit the actor to this target by minimizing a forward-KL objective, estimated using self-normalized importance sampling (SNIS) with actions drawn from the rollout policy. By limiting the target distribution’s deviation from the rollout policy, the KL regularization helps keep these importance weights well behaved. In contrast to reverse-KL objectives, which can favor a subset of the target distribution’s modes, the forward-KL objective encourages coverage of multiple high-value modes and thereby promotes exploration.",
+          "Experiments and ablations on MuJoCo Playground and ManiSkill show competitive performance and sample-efficiency gains. Computational benchmarks also demonstrate faster actor updates than Relative Entropy Pathwise Policy Optimization (REPPO)."
+        ]
       },
       "title": "FERPO: Forward Entropy-Regularized Policy Optimization",
       "authors": "Sebastian Sanokowski, Alireza Sarmadi, Majid Khadiv",
@@ -202,7 +210,11 @@
         "name": "DA-MDP",
         "headline": "Diffusion-augmented Markov decision processes for reinforcement learning",
         "description": "We derive diffusion-augmented Markov decision processes from variational inference and train policies one denoising decision at a time.",
-        "caption": "At 1:48, watch the same policy turn the block in opposite directions."
+        "abstract": [
+          "Diffusion models provide an expressive framework for sampling from complex, unnormalized distributions. In this work, we extend Maximum Entropy Reinforcement Learning (ME-RL) to diffusion-based policies by introducing Diffusion-Augmented Markov Decision Processes (DA-MDPs). DA-MDPs interpret each reverse-diffusion transition as an individual reinforcement-learning decision, while only the final denoised action is executed in the environment.",
+          "Our DA-MDPs follow from a principled derivation based on the variational-inference formulation of ME-RL. By augmenting policy and target trajectories with intermediate diffusion variables, we obtain a tractable reverse-KL upper bound via the data-processing inequality. This bound decomposes across denoising transitions, yielding diffusion-augmented variants of soft rewards, value functions, and local policy objectives. This provides a general framework for adapting ME-RL algorithms to diffusion policies while differentiating through only one diffusion transition at a time.",
+          "We instantiate the framework with PPO, REPPO, and a maximum-entropy extension of WPO. Experiments demonstrate improved continuous-control performance, benefits from additional diffusion steps, and memory-efficient training. On the StackCube and PushT manipulation tasks, DA-MDP methods learn alternative successful strategies from the same initial state and achieve higher success rates and generally higher success-weighted mode entropy than the Gaussian ME-RL baseline. We also demonstrate successful training when using action chunking."
+        ]
       },
       "title": "Diffusion-Augmented Markov Decision Processes for Maximum Entropy Reinforcement Learning",
       "authors": "Sebastian Sanokowski, Kaustubh Patil, Majid Khadiv",
@@ -278,7 +290,12 @@
         "name": "SDDS",
         "headline": "Scalable discrete diffusion samplers",
         "description": "How scalable discrete diffusion samplers train on a few steps of a long path, and how path probabilities help estimate the energy of an Ising magnet.",
-        "figure": "assets/ising-spins.png"
+        "abstract": [
+          "Learning to sample from complex unnormalized distributions over discrete domains emerged as a promising research direction with applications in statistical physics, variational inference, and combinatorial optimization. Recent work has demonstrated the potential of diffusion models in this domain. However, existing methods face limitations in memory scaling and thus the number of attainable diffusion steps since they require backpropagation through the entire generative process.",
+          "To overcome these limitations we introduce two novel training methods for discrete diffusion samplers, one grounded in the policy gradient theorem and the other one leveraging Self-Normalized Neural Importance Sampling (SN-NIS). These methods yield memory-efficient training and achieve state-of-the-art results in unsupervised combinatorial optimization.",
+          "Numerous scientific applications additionally require the ability of unbiased sampling. We introduce adaptations of SN-NIS and Neural Markov Chain Monte Carlo that enable for the first time the application of discrete diffusion models to this problem. We validate our methods on Ising model benchmarks and find that they outperform popular autoregressive approaches. Our work opens new avenues for applying diffusion models to a wide range of scientific applications in discrete domains that were hitherto restricted to exact likelihood models."
+        ],
+        "poster": "assets/sdds-poster.jpg"
       },
       "title": "Scalable Discrete Diffusion Samplers: Combinatorial Optimization and Statistical Physics",
       "authors": "Sebastian Sanokowski, Wilhelm Berghammer, Martin Ennemoser, Haoyu Peter Wang, Sepp Hochreiter, Sebastian Lehner",
@@ -307,7 +324,10 @@
         "name": "DiffUCO",
         "headline": "Diffusion models for combinatorial optimization",
         "description": "How DiffUCO uses a variational bound on the reverse KL divergence to learn MaxCut from a scoring rule, without a dataset of solved graphs.",
-        "caption": "DiffUCO refines a solution over several denoising steps."
+        "abstract": [
+          "Learning to sample from intractable distributions over discrete sets without relying on corresponding training data is a central problem in a wide range of fields, including Combinatorial Optimization. Currently, popular deep learning-based approaches rely primarily on generative models that yield exact sample likelihoods.",
+          "This work introduces a method that lifts this restriction and opens the possibility to employ highly expressive latent variable models like diffusion models. Our approach is conceptually based on a loss that upper bounds the reverse Kullback-Leibler divergence and evades the requirement of exact sample likelihoods. We experimentally validate our approach in data-free Combinatorial Optimization and demonstrate that our method achieves a new state-of-the-art on a wide range of benchmark problems."
+        ]
       },
       "title": "A Diffusion Model Framework for Unsupervised Neural Combinatorial Optimization",
       "authors": "Sebastian Sanokowski, Sepp Hochreiter, Sebastian Lehner",
@@ -396,14 +416,42 @@
       "detail": "Tutorial and hands-on lab with Prof. Majid Khadiv · Chiemsee, Germany",
       "tutorial": {
         "slug": "diffusion-rl",
-        "title": "From variational inference to diffusion reinforcement learning",
-        "description": "Four lessons from the IEEE RAS Summer School. Fit a Gaussian, train a diffusion sampler and see how a robot can learn two ways to stack a pair of cubes.",
-        "figure": "assets/gaussian-training.png",
-        "caption": "A Gaussian policy learning to sample from a mixture of 40 Gaussians.",
+        "date": "11 September 2026",
+        "description": "Download the IEEE RAS Summer School slides and exercise notebooks on variational inference, diffusion samplers and reinforcement learning.",
+        "location": "Chiemsee, Germany",
+        "abstract": [
+          "How can a robot learn several ways to solve the same task? This tutorial connects variational inference and diffusion sampling with maximum entropy reinforcement learning. In two hands-on exercises, participants fit a Gaussian policy and train a diffusion sampler on the same reward landscape. The StackCube and PushT experiments show how a diffusion policy can learn different stacking orders and rotation directions from the same initial state."
+        ],
         "links": [
-          { "label": "Slides (PDF, 63 MB)", "url": "https://raw.githubusercontent.com/sanokows/SummerSchool/main/Slides/main.pdf" },
-          { "label": "Notebooks", "url": "https://github.com/sanokows/SummerSchool" }
-        ]
+          {
+            "label": "Download slides (PDF, 63 MB)",
+            "url": "https://raw.githubusercontent.com/sanokows/SummerSchool/main/Slides/main.pdf",
+            "download": true
+          },
+          {
+            "label": "Course repository",
+            "url": "https://github.com/sanokows/SummerSchool"
+          },
+          {
+            "label": "Notebook 1",
+            "url": "https://github.com/sanokows/SummerSchool/blob/main/L1-VariationalInference/gaussian_policy_student.ipynb"
+          },
+          {
+            "label": "Notebook 2",
+            "url": "https://github.com/sanokows/SummerSchool/blob/main/L2-DiffusionSamplers/diffusion_sampler_student.ipynb"
+          }
+        ],
+        "media": {
+          "video": "assets/summer-school.mp4",
+          "poster": "assets/summer-school.jpg",
+          "description": "Silent highlights from the summer school, including diffusion sampling, StackCube and PushT.",
+          "caption": "Tutorial highlights · 52 seconds",
+          "source": "https://www.linkedin.com/posts/sebastian-sanokowski-0664451b7_reinforcementlearning-diffusionmodels-activity-7505563423771103232-xILt",
+          "sourceLabel": "Sebastian · LinkedIn",
+          "width": 1920,
+          "height": 1080,
+          "muted": true
+        }
       }
     },
     {

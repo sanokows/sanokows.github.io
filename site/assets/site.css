@@ -6,12 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "STIX Two Math";
-  src: url("./fonts/stix-two-math.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   color-scheme: light dark;
   --background: #fff;
@@ -329,7 +323,7 @@ h3 {
   margin-top: 11px;
   font-size: 0.875rem;
 }
-.read-post {
+.detail-link {
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -506,17 +500,13 @@ summary {
 .paper-featured figcaption span {
   display: block;
 }
-.project,
-.project-links {
-  max-width: 680px;
+.project {
+  max-width: 704px;
   margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 42px) 48px;
 }
-.project header {
-  padding: clamp(24px, 5vw, 46px) 0 21px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-}
-.project-context {
+.project-context,
+.project .research-media figcaption {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -525,216 +515,63 @@ summary {
   color: var(--secondary);
   font-size: 0.875rem;
 }
-.project-context .paper-resources {
-  margin-top: 0;
-  font-weight: 500;
-}
 .project h1 {
-  font-size: clamp(2rem, 5.3vw, 2.75rem);
-  margin-block: 22px 18px;
+  font-size: clamp(1.75rem, 3.8vw, 2.45rem);
+  margin-block: 22px 14px;
+  text-wrap: balance;
 }
-.project:has(.paper-byline) h1 {
-  font-size: clamp(1.75rem, 5.15vw, 2.45rem);
-  letter-spacing: -0.035em;
-  line-height: 1.16;
-  margin-bottom: 14px;
+.project-context span,
+.paper-byline {
+  text-wrap: pretty;
 }
 .paper-byline {
   color: var(--secondary);
+  font-size: 1rem;
   line-height: 1.55;
-  margin-bottom: 16px;
-  text-wrap: pretty;
 }
-.post-body {
-  font-size: clamp(1rem, 2.2vw, 1.09375rem);
-  line-height: 1.72;
-}
-.post-body h2 {
-  margin-top: 2.1rem;
-  text-wrap: balance;
-  font-weight: 550;
-}
-.post-body > h2:first-child {
-  margin-top: 0;
-}
-.post-body h3 {
-  margin-top: 1.4rem;
-  font-weight: 600;
-}
-.post-body h3 + p {
-  margin-top: 0.55em;
-}
-#rebuttal {
-  border-top: 1px solid var(--line);
-  padding-top: 1.7rem;
-  scroll-margin-top: 12px;
-}
-.post-body p {
-  margin-top: 1em;
-  text-wrap: pretty;
-}
-.post-body > p:first-child {
-  font-size: 1.125em;
-  line-height: 1.6;
-}
-.post-body p a {
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  text-decoration-thickness: 1px;
-}
-.post-body p a:hover {
-  text-decoration-color: currentColor;
-}
-.post-body math {
-  font-family: "STIX Two Math", math;
-  font-size: 1.08em;
-}
-.equation {
+.resource-links {
   display: flex;
-  align-items: baseline;
-  justify-content: safe center;
   flex-wrap: wrap;
-  gap: 0.6em 1.6em;
-  padding-block: 0.35em;
-  margin-block: 1.1em;
-  overflow-x: auto;
-}
-.equation math {
-  flex: none;
-  font-size: clamp(0.94rem, 4.45vw, 1.31rem);
-}
-.equation.continued {
-  column-gap: 0.3em;
-}
-.post-body figure {
-  margin-block: 26px;
-}
-.post-body figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 5px;
-}
-.results {
-  width: 100%;
-  margin-block: 1.5em;
-  border-collapse: collapse;
-  font-size: clamp(0.82rem, 3.8vw, 1rem);
-  font-variant-numeric: tabular-nums;
-}
-.results caption {
-  padding-bottom: 0.7em;
-  color: var(--secondary);
-  text-align: left;
-  font-size: 0.9em;
-}
-.results :is(th, td) {
-  text-align: end;
-  padding: 0.55em clamp(4px, 2vw, 16px);
-  border-bottom: 1px solid var(--line);
-}
-.results th:first-child {
-  text-align: start;
-}
-.results thead {
-  background: var(--soft);
-}
-.results tbody th {
+  align-items: center;
+  gap: 6px 20px;
+  margin: 20px 0 24px;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
-.plot-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 20px);
-  text-align: center;
-  font-weight: 550;
-  font-size: clamp(0.8rem, 3vw, 0.9375rem);
-  line-height: 1.35;
+.resource-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
 }
-.plot-pair > div {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-.comparison svg {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--line);
+.resource-links a:first-child {
   border-radius: 5px;
-  background: var(--soft);
-}
-.critic text {
-  font-size: 15px;
-  font-weight: 400;
-  fill: var(--secondary);
-}
-.sampler .targets {
-  stroke: #b17234;
-}
-@media (prefers-color-scheme: dark) {
-  .sampler .targets {
-    stroke: #ebba86;
-  }
-}
-.steps {
-  display: flex;
-  justify-content: center;
-  margin-top: 12px;
-  gap: 4px;
-  font-size: clamp(0.78rem, 3.6vw, 0.9rem);
-}
-.steps button {
-  flex: 1;
-  min-height: 44px;
-  max-width: 90px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: var(--background);
-  color: var(--accent);
-  cursor: pointer;
-  padding: 0;
-  font-variant-numeric: tabular-nums;
-}
-.steps button:hover {
-  border-color: var(--accent);
-}
-.steps button[aria-pressed="true"] {
+  padding: 5px 16px;
   color: var(--background);
   background: var(--accent);
-  border-color: var(--accent);
 }
-.post-body figcaption {
-  color: var(--secondary);
-  font-size: 0.84375rem;
-  line-height: 1.5;
-  margin-top: 10px;
+.resource-links a[download]::before {
+  content: "↓" / "";
+  margin-right: 8px;
+}
+.poster,
+.poster img {
+  display: block;
+  width: 100%;
+}
+.poster {
+  border: 1px solid var(--line);
 }
 .project .research-media figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 12px;
+  font-size: 0.8125rem;
 }
-.project footer,
-.project-links {
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  margin-block: 32px;
+.abstract {
+  margin-top: 30px;
 }
-.project footer h2,
-.project-links h2 {
-  margin-bottom: 8px;
+.abstract p {
+  margin-top: 12px;
+  line-height: 1.75;
+  font-size: clamp(1rem, 2vw, 1.0625rem);
 }
-.project-links {
-  display: grid;
-  gap: 10px;
-  justify-items: start;
-}
-.project-links a {
-  font-size: 0.9375rem;
-}
-
 @media (max-width: 760px) {
   .introduction {
     grid-template-columns: minmax(0, 1fr) 140px;
@@ -780,15 +617,6 @@ summary {
   }
 }
 @media (max-width: 540px) {
-  .equation {
-    margin-inline: -8px;
-  }
-  .critic .plot-pair,
-  .heading-histograms .plot-pair {
-    grid-template-columns: minmax(0, 320px);
-    justify-content: center;
-    gap: 18px;
-  }
   .milestone {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -843,7 +671,7 @@ summary {
   }
 }
 @media (pointer: coarse) {
-  .project-links a,
+  .resource-links a,
   .site-nav a,
   .social-links a,
   .paper-resources a,

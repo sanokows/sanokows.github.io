@@ -1,7 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { criticComparison, samplerComparison } from "./figures.mjs";
 import { duration, makeFrame } from "./assets/humanoid-model.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -37,7 +36,7 @@ for (const id of content.selected) {
 function link(item, className = "") {
   const url = new URL(item.url);
   if (!["https:", "mailto:"].includes(url.protocol)) throw new Error(`Unsupported link: ${item.url}`);
-  return `<a href="${escape(item.url)}"${url.protocol === "https:" ? ' target="_blank" rel="noopener noreferrer"' : ""}${
+  return `<a href="${escape(item.url)}"${item.download ? " download" : url.protocol === "https:" ? ' target="_blank" rel="noopener noreferrer"' : ""}${
     className ? ` class="${className}"` : ""
   }>${escape(item.label)}</a>`;
 }
@@ -47,13 +46,13 @@ function authors(text) {
 }
 
 function resources(paper, base) {
-  const article = paper.project ? `<a class="read-post" href="${base}${projectRoute(paper)}" aria-label="Read the ${escape(paper.project.name)} article">Read article →</a>` : "";
-  return `<div class="paper-resources"><span class="venue">${escape(paper.venue)}</span>${article}${paper.links.map((item) => link(item)).join("")}${
+  const overview = paper.project ? `<a class="detail-link" href="${base}${projectRoute(paper)}" aria-label="${escape(paper.project.name)} abstract and resources">Overview →</a>` : "";
+  return `<div class="paper-resources"><span class="venue">${escape(paper.venue)}</span>${overview}${paper.links.map((item) => link(item)).join("")}${
     paper.note ? `<span class="paper-note">${escape(paper.note)}</span>` : ""
   }</div>`;
 }
 
-function media(paper, base, caption = paper.media?.caption) {
+function media(paper, base) {
   const item = paper.media;
   if (!item) return "";
   const fallbackLabel = "Watch the original video";
@@ -74,7 +73,7 @@ function media(paper, base, caption = paper.media?.caption) {
         paper.title
       )}" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Play video</button>
     </div>
-    <figcaption><span>${escape(caption)}</span> ${link({ label: item.sourceLabel || "ATARI Lab", url: item.source })}</figcaption>
+    <figcaption><span>${escape(item.caption)}</span> ${link({ label: item.sourceLabel || "ATARI Lab", url: item.source })}</figcaption>
     <p class="video-fallback" role="status" hidden>Playback is unavailable. ${link({ label: fallbackLabel, url: item.source })}.</p>
   </figure>`;
 }
@@ -214,7 +213,7 @@ const home = `
         (item) =>
           `<li class="milestone"><span class="milestone-year">${item.year}</span><div><h3>${escape(item.host)}</h3><p>${escape(
             item.title
-          )}</p><p>${escape(item.detail)}</p>${item.tutorial ? `<a class="read-post" href="./${tutorialRoute}">Read the tutorial and try the exercises →</a>` : ""}</div></li>`
+          )}</p><p>${escape(item.detail)}</p>${item.tutorial ? `<a class="detail-link" href="./${tutorialRoute}">Slides, video and exercises →</a>` : ""}</div></li>`
       )
       .join("")}</ul>
   </section>
@@ -238,69 +237,67 @@ const publicationsPage = `<header class="page-intro"><p class="eyebrow">Research
     .join("")}
   <section class="contact" aria-label="Contact"><p>Interested in discussing this research?</p>${link(content.contact)}</section>`;
 
-function articleHeader(article, back, context, post, links = article.links) {
-  // Count each formula once. MathML includes a TeX alternative for the same expression.
-  const words = post.replace(/<math\b[^>]*>[\s\S]*?<\/math>/g, "formula").replace(/<[^>]*>/g, " ").trim().split(/\s+/).length;
-  const minutes = Math.ceil(words / 220);
-  return `<header>
-        <div class="project-context">
-          ${back}
-          <span>${escape(context)}</span>
-        </div>
-        <h1>${escape(article.title)}</h1>
-        ${article.authors ? `<p class="paper-byline">${authors(article.authors)}</p>` : ""}
-        <div class="project-context">
-          <span>${article.authors ? "" : `By ${escape(content.name)} · `}${minutes} min read</span>
-          <div class="paper-resources">${links.map((resource) => link(resource)).join("")}</div>
-        </div>
-      </header>`;
+function resourcePage({ title, byline, back, context, abstract, links, visual }) {
+  return `<article class="project">
+    <header>
+      <div class="project-context">${back}<span>${escape(context)}</span></div>
+      <h1>${escape(title)}</h1>
+      <p class="paper-byline">${byline}</p>
+      <div class="resource-links">${links.map((item) => link(item)).join("")}</div>
+    </header>
+    ${visual}
+    <section class="abstract">
+      <h2>Abstract</h2>
+      ${abstract.map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}
+    </section>
+  </article>`;
 }
 
-async function tutorialPage() {
-  const { tutorial } = course;
-  const post = await readFile(path.join(source, "posts", `${tutorial.slug}.html`), "utf8");
-  const comparison = await samplerComparison();
+function tutorialPage() {
+  const { tutorial, title, host } = course;
   return page({
-    title: `${tutorial.title} | ${content.name}`,
+    title: `${title} | ${content.name}`,
     description: tutorial.description,
     route: tutorialRoute,
-    preview: { poster: tutorial.figure, caption: tutorial.caption },
+    preview: tutorial.media,
     base: "../../",
-    body: `
-      <article class="project">
-        ${articleHeader(tutorial, '<a href="../../#talks">← Talks and tutorials</a>', `${course.host} · ${course.year}`, post)}
-        <div class="post-body">${post.replace("<!-- comparison -->", () => comparison)}</div>
-        <footer>
-          <h2 class="eyebrow">${escape(course.host)} · ${course.year}</h2>
-          <p>${escape(course.title)}</p>
-          <p class="paper-authors">${escape(course.detail)}</p>
-        </footer>
-      </article>`,
+    body: resourcePage({
+      title,
+      byline: `${escape(content.name)} · ${escape(tutorial.location)}`,
+      back: '<a href="../../#talks">← Talks and tutorials</a>',
+      context: `${host} · ${tutorial.date}`,
+      abstract: tutorial.abstract,
+      links: tutorial.links,
+      visual: media({ title, media: tutorial.media }, "../../"),
+    }),
   });
 }
 
-async function projectPage(p) {
-  const { project: article } = p;
+function projectPage(p) {
+  const { project, title } = p;
   const base = "../../";
-  const related = projects.filter((other) => other !== p);
-  const projectLinks = p.links.filter((item) => item.url !== p.media?.source);
-  const post = await readFile(path.join(source, "posts", `${p.id}.html`), "utf8");
-  const body = `
-    <article class="project">
-      ${articleHeader(p, `<a href="${base}#${p.id}">← Selected research</a>`, `${article.name} · ${p.venue} ${p.year}`, post, projectLinks)}
-      <div class="post-body">${post.replace("<!-- video -->", () => media(p, base, article.caption)).replace("<!-- critic -->", criticComparison)}</div>
-    </article>
-    <nav class="project-links" aria-label="Related posts">
-      <h2>More research</h2>
-      ${related.map((other) => `<a href="../${other.id}/">${escape(other.project.name)} · ${escape(other.project.headline)}</a>`).join("")}
-    </nav>`;
+  const links = p.links.filter((item) => item.url !== p.media?.source);
+  const poster = links.find((item) => item.label === "Poster");
+  const visual = p.media ? media(p, base) : project.poster && poster
+    ? `<a class="poster" href="${escape(poster.url)}" target="_blank" rel="noopener noreferrer">
+        <img src="${base}${escape(project.poster)}" alt="Open the ${escape(project.name)} conference poster (PDF)">
+      </a>`
+    : "";
   return page({
-    title: `${article.name} · ${article.headline} | ${content.name}`,
-    description: article.description,
+    title: `${project.name} · ${project.headline} | ${content.name}`,
+    description: project.description,
     route: projectRoute(p),
-    preview: p.media || { poster: article.figure, caption: p.title },
+    preview: p.media || (project.poster && { poster: project.poster, caption: title }),
     base,
-    body,
+    body: resourcePage({
+      title,
+      byline: authors(p.authors),
+      back: `<a href="${base}#${p.id}">← Selected research</a>`,
+      context: `${project.name} · ${p.venue} ${p.year}`,
+      abstract: project.abstract,
+      links,
+      visual,
+    }),
   });
 }
 
@@ -330,10 +327,10 @@ await writeFile(
 for (const project of projects) {
   const directory = path.join(output, projectRoute(project));
   await mkdir(directory, { recursive: true });
-  await writeFile(path.join(directory, "index.html"), await projectPage(project));
+  await writeFile(path.join(directory, "index.html"), projectPage(project));
 }
 await mkdir(path.join(output, tutorialRoute), { recursive: true });
-await writeFile(path.join(output, tutorialRoute, "index.html"), await tutorialPage());
+await writeFile(path.join(output, tutorialRoute, "index.html"), tutorialPage());
 await writeFile(
   path.join(output, "publications/index.html"),
   page({
